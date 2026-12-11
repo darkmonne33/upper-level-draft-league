@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Upper-Level Draft League — Kings of the Hill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f7; --surface:#ffffff; --ink:#10202f; --muted:#5a7186; --line:#d5e0e9;
+  --navy:#0b1e33; --navy2:#122e4d; --ice:#bfe0f2; --gold:#e8a81c; --red:#c8102e;
+  --win:#137a4a; --loss:#c0392b; --tie:#7a8a99; --chip:#e3edf5;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#08131f;--surface:#0f2236;--ink:#e8f1f8;--muted:#93a9bd;--line:#223c55;--chip:#17304a;--win:#3ecf8e;--loss:#ff7a6b;--tie:#9db2c4}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{min-height:40px;font:inherit;cursor:pointer}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px 48px}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 55%,var(--navy2));color:#fff;border-bottom:5px solid var(--gold)}
+.hero .wrap{padding-top:30px;padding-bottom:26px}
+.league{color:var(--ice);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:clamp(2.2rem,7vw,4rem);font-weight:900;line-height:.98;text-transform:uppercase}
+.sub{color:var(--ice);font-weight:600}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+@media(min-width:720px){.hero-grid{grid-template-columns:1.2fr .8fr}}
+.record{display:flex;gap:26px;flex-wrap:wrap}
+.record .big{font-size:clamp(2.6rem,8vw,3.8rem);font-weight:900;line-height:1}
+.record .lab{color:var(--ice);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.next{background:rgba(255,255,255,.08);border:1px solid rgba(191,224,242,.35);border-radius:14px;padding:16px}
+.next .lab{color:var(--gold);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em}
+.next .match{font-size:1.25rem;font-weight:800;margin:6px 0 2px}
+.next .when{color:var(--ice);font-weight:600}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cal-jump{display:inline-block;margin-top:6px;padding:6px 0;color:var(--ice);font-size:.88rem;font-weight:700;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.cal-line{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;border-top:1px solid var(--line);margin-top:14px;padding-top:8px;scroll-margin-top:16px}
+.cal-line strong{color:var(--ink)}
+.cal-link{display:inline-flex;align-items:center;min-height:40px;padding:6px 0;background:none;border:0;color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.cal-hint{color:var(--muted)}
+h3{font-size:1.08rem;font-weight:900;text-transform:uppercase;margin:24px 0 8px}
+.pname{font-weight:800}
+.pteam{display:block;color:var(--muted);font-size:.82rem;font-weight:600;margin-top:1px}
+.source{color:var(--muted);font-size:.85rem;margin:8px 2px 0}
+.source a{color:inherit;font-weight:700}
+h2{font-size:1.45rem;font-weight:900;text-transform:uppercase;margin:34px 0 4px}
+.note{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;text-align:right;border-bottom:1px solid var(--line);font-size:.95rem}
+th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tr:last-child td{border-bottom:0}
+tr.kings td{background:color-mix(in srgb,var(--gold) 16%,transparent);font-weight:800}
+td.pts{font-weight:900}
+.form{display:inline-flex;gap:3px;vertical-align:middle}
+.form i{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:.62rem;font-weight:900;color:#fff}
+.form .W{background:var(--win)}.form .L{background:var(--loss)}.form .T{background:var(--tie)}
+@media(max-width:640px){.hideS{display:none}th,td{padding:9px 3px;font-size:.88rem}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tile .v{font-size:1.7rem;font-weight:900;line-height:1.05}
+.tile .l{color:var(--muted);font-size:.8rem;font-weight:700;margin-top:3px}
+.game{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}
+.game:last-child{border-bottom:0}
+.game .date{font-weight:800;font-size:.9rem}
+.game .date small{display:block;color:var(--muted);font-weight:600}
+.game .opp{font-weight:700}
+.game .opp small{display:block;color:var(--muted);font-weight:600}
+.score{font-size:1.15rem;font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
+.badge{display:inline-block;min-width:24px;text-align:center;border-radius:6px;color:#fff;font-size:.72rem;font-weight:900;padding:2px 6px;margin-left:8px;vertical-align:2px}
+.badge.W{background:var(--win)}.badge.L{background:var(--loss)}.badge.T{background:var(--tie)}
+.upcoming .score{color:var(--muted);font-size:.95rem}
+/* the 8-0 game that didn't happen */
+.game.denied .score-num{opacity:.55;text-decoration:line-through;text-decoration-thickness:2px}
+.denial{grid-column:1/-1;position:relative;height:54px;margin-top:2px;overflow:hidden}
+.denier{position:absolute;left:0;bottom:2px;display:flex;align-items:flex-end;gap:6px;animation:denial-walk 9s ease-in-out infinite;will-change:left}
+@keyframes denial-walk{0%,8%{left:0}42%,58%{left:calc(100% - 234px)}92%,100%{left:0}}
+.critter{width:38px;height:42px;flex:none;animation:critter-flip 9s ease-in-out infinite}
+@keyframes critter-flip{0%,50%{transform:scaleX(1)}58%,92%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+.critter .foot{transform-box:fill-box;transform-origin:50% 0;animation:foot-step .36s ease-in-out infinite alternate}
+.critter .foot-r{animation-delay:-.18s}
+@keyframes foot-step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.critter .arm-wave{transform-box:fill-box;transform-origin:0 100%;animation:arm-wave .5s ease-in-out infinite alternate}
+@keyframes arm-wave{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+.denial-bubble{position:relative;background:var(--surface);border:1.5px solid var(--ink);color:var(--ink);border-radius:12px;padding:5px 10px;margin-bottom:16px;font-size:.85rem;font-weight:800;white-space:nowrap}
+.denial-bubble::after{content:"";position:absolute;left:14px;bottom:-6px;width:10px;height:10px;background:var(--surface);border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.denier,.critter,.critter .foot,.critter .arm-wave{animation:none}}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px;padding:14px 4px 0}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bar .pair{display:flex;align-items:flex-end;gap:3px;height:88px}
+.bar .gf,.bar .ga{width:13px;border-radius:3px 3px 0 0}
+.bar .gf{background:var(--gold)}.bar .ga{background:var(--red);opacity:.75}
+.bar small{color:var(--muted);font-weight:700;font-size:.68rem}
+.legend{color:var(--muted);font-size:.85rem;font-weight:600;padding:8px 4px 12px}
+.legend b.g{color:var(--gold)}.legend b.a{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.chips button[aria-pressed="true"]{background:var(--gold);color:#10202f;border-color:var(--gold)}}
+.teamhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;padding:14px 2px 4px}
+.teamhead .name{font-size:1.3rem;font-weight:900}
+.teamhead .line{color:var(--muted);font-weight:700}
+details{margin-top:14px}
+summary{font-weight:800;cursor:pointer;padding:12px 2px;min-height:40px}
+footer{color:var(--muted);font-size:.88rem;margin-top:36px;line-height:1.55}
+footer a{color:inherit;font-weight:700}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="league">StinkySocks Greater Boston Draft League · Upper</div>
+  <h1>Kings of the Hill</h1>
+  <div class="sub">2026–27 season · team page</div>
+  <div class="hero-grid">
+    <div class="record">
+      <div><div class="big">5-1-1</div><div class="lab">Record</div></div>
+      <div><div class="big">11</div><div class="lab">Points · 2nd place</div></div>
+      <div><div class="big">23–22</div><div class="lab">Goals for–against</div></div>
+    </div>
+    <div class="next">
+      <div class="lab">Next game · tonight</div>
+      <div class="match">Kings of the Hill vs Bloomer Sooner</div>
+      <div class="when">Thu, Dec 10 · 10:30 PM · Somerville Rink</div>
+      <a class="cal-jump" href="#add-to-calendar">Add to calendar? Click here ↓</a>
+    </div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <h2>League standings</h2>
+  <p class="note">All 10 Upper teams through Dec 3. Form shows each team's last five results, oldest to newest.</p>
+  <div class="card"><table id="standings" aria-label="League standings"></table></div>
+
+  <h2>Kings of the Hill</h2>
+  <p class="note">Unbeaten in three (2-0-1) since the Nov 5 loss, and perfect at home. Three of the five wins came by one goal.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v">3.3</div><div class="l">Goals per game</div></div>
+    <div class="tile"><div class="v">3.1</div><div class="l">Goals against per game</div></div>
+    <div class="tile"><div class="v">3-0-0</div><div class="l">Home record</div></div>
+    <div class="tile"><div class="v">2-1-1</div><div class="l">Away record</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="chart" id="chart" aria-label="Goals for and against by game"></div>
+    <div class="legend"><b class="g">■</b> Goals for &nbsp; <b class="a">■</b> Goals against, game by game</div>
+  </div>
+  <div class="card" style="margin-top:14px" id="kingsGames"></div>
+
+  <h2>Around the league</h2>
+  <p class="note">35 games played, 235 goals scored — 6.7 a game. Seven ties, six one-goal games, four shutouts.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v">37</div><div class="l">Most goals: PROOOST ZU RODDY</div></div>
+    <div class="tile"><div class="v">14</div><div class="l">Fewest against: PROOOST ZU RODDY</div></div>
+    <div class="tile"><div class="v">9–3</div><div class="l">Highest-scoring game: Pepperoni Nipples over Trip'n Balls, Nov 19</div></div>
+    <div class="tile"><div class="v">0</div><div class="l">Wins for Big Knobs — but three ties keep them off the bottom</div></div>
+  </div>
+
+  <h2>Player stats</h2>
+  <p class="note">Upper scoring leaders and goalies through Dec 3. Player names are shown the way the league lists them, with shortened surnames. Kings of the Hill players are highlighted.</p>
+
+  <h3>Scoring leaders</h3>
+  <div class="card"><table id="scorers" aria-label="Upper scoring leaders"></table></div>
+  <p class="source">Source: <a href="https://sommerville-draft.kreezee-sports.com/statistics#tab=players&amp;season=15963&amp;division=20961&amp;team=all&amp;sportcenter=all&amp;position=all">league scoring statistics</a>.</p>
+
+  <h3>Goalies</h3>
+  <div class="card"><table id="goalies" aria-label="Upper goalie statistics"></table></div>
+  <p class="source">Sorted by goals-against average. A dash for save percentage means the league table lists no shots against for that goalie, so the percentage is not meaningful. Source: <a href="https://sommerville-draft.kreezee-sports.com/statistics#tab=goalies&amp;season=15963&amp;division=20961&amp;team=all&amp;sportcenter=all&amp;position=all">league goalie statistics</a>.</p>
+
+  <h2>Every team, every game</h2>
+  <p class="note">Pick a team for its record and full schedule, results and remaining fixtures.</p>
+  <div class="chips" id="chips"></div>
+  <div class="card">
+    <div class="teamhead"><span class="name" id="teamName"></span><span class="line" id="teamLine"></span></div>
+    <div id="teamGames"></div>
+  </div>
+
+  <details>
+    <summary>Full league schedule &amp; results (60 games)</summary>
+    <div class="card" id="leagueGames"></div>
+  </details>
+
+  <footer>
+    Regular season runs through Thu, Jan 21, 2027. Playoff slots are booked Jan 28–Feb 18, teams to be decided.<br>
+    Team and player stats through Dec 3, 2026, as of Dec 10, from the <a href="https://sommerville-draft.kreezee-sports.com/">StinkySocks league site</a>.
+    <div class="cal-line" id="add-to-calendar"><strong>Add to calendar:</strong><button class="cal-link" id="downloadKings" type="button">All remaining Kings games (.ics)</button><span aria-hidden="true">·</span><a class="cal-link" id="googleNext" href="#" target="_blank" rel="noopener">Next game on Google Calendar</a><span class="cal-hint">(.ics works with Apple &amp; Outlook and imports into Google; games are one hour, Eastern)</span></div>
+  </footer>
+</main>
+
+<script>
+const TEAMS=[{"name": "PROOOST ZU RODDY", "abbr": "PZR", "gp": 7, "w": 6, "l": 0, "t": 1, "gf": 37, "ga": 14, "diff": 23, "pts": 13}, {"name": "Kings of the Hill", "abbr": "KOTH", "gp": 7, "w": 5, "l": 1, "t": 1, "gf": 23, "ga": 22, "diff": 1, "pts": 11}, {"name": "Sam's Jabrownies", "abbr": "SJ", "gp": 7, "w": 4, "l": 2, "t": 1, "gf": 28, "ga": 20, "diff": 8, "pts": 9}, {"name": "Pepperoni Nipples", "abbr": "PN", "gp": 7, "w": 3, "l": 2, "t": 2, "gf": 33, "ga": 24, "diff": 9, "pts": 8}, {"name": "Royz II Men", "abbr": "R2M", "gp": 7, "w": 3, "l": 2, "t": 2, "gf": 31, "ga": 28, "diff": 3, "pts": 8}, {"name": "Wild Kitties", "abbr": "WK", "gp": 7, "w": 2, "l": 2, "t": 3, "gf": 18, "ga": 15, "diff": 3, "pts": 7}, {"name": "Bloomer Sooner", "abbr": "BS", "gp": 7, "w": 3, "l": 4, "t": 0, "gf": 14, "ga": 17, "diff": -3, "pts": 6}, {"name": "Big Knobs", "abbr": "BK", "gp": 7, "w": 0, "l": 4, "t": 3, "gf": 16, "ga": 25, "diff": -9, "pts": 3}, {"name": "Boxed Wine Bandits", "abbr": "BWB", "gp": 7, "w": 1, "l": 5, "t": 1, "gf": 18, "ga": 30, "diff": -12, "pts": 3}, {"name": "Trip'n Balls", "abbr": "TB", "gp": 7, "w": 1, "l": 6, "t": 0, "gf": 17, "ga": 40, "diff": -23, "pts": 2}];
+const GAMES=[{"d": "2026-10-15", "t": "21:00", "h": "Kings of the Hill", "a": "Big Knobs", "hs": 4, "as": 3, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-10-15", "t": "21:30", "h": "Pepperoni Nipples", "a": "Wild Kitties", "hs": 3, "as": 3, "rink": "Somerville Rink"}, {"d": "2026-10-15", "t": "22:00", "h": "Sam's Jabrownies", "a": "Trip'n Balls", "hs": 5, "as": 3, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-10-15", "t": "22:00", "h": "Bloomer Sooner", "a": "Royz II Men", "hs": 3, "as": 1, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-10-15", "t": "22:30", "h": "PROOOST ZU RODDY", "a": "Boxed Wine Bandits", "hs": 6, "as": 2, "rink": "Somerville Rink"}, {"d": "2026-10-22", "t": "21:00", "h": "Wild Kitties", "a": "Bloomer Sooner", "hs": 0, "as": 2, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-10-22", "t": "21:30", "h": "Royz II Men", "a": "Trip'n Balls", "hs": 8, "as": 3, "rink": "Somerville Rink"}, {"d": "2026-10-22", "t": "22:00", "h": "Big Knobs", "a": "PROOOST ZU RODDY", "hs": 0, "as": 1, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-10-22", "t": "22:00", "h": "Boxed Wine Bandits", "a": "Sam's Jabrownies", "hs": 4, "as": 7, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-10-22", "t": "22:30", "h": "Pepperoni Nipples", "a": "Kings of the Hill", "hs": 3, "as": 4, "rink": "Somerville Rink"}, {"d": "2026-10-29", "t": "21:00", "h": "PROOOST ZU RODDY", "a": "Pepperoni Nipples", "hs": 5, "as": 4, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-10-29", "t": "21:30", "h": "Wild Kitties", "a": "Sam's Jabrownies", "hs": 2, "as": 4, "rink": "Somerville Rink"}, {"d": "2026-10-29", "t": "22:00", "h": "Big Knobs", "a": "Royz II Men", "hs": 4, "as": 7, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-10-29", "t": "22:00", "h": "Bloomer Sooner", "a": "Boxed Wine Bandits", "hs": 1, "as": 4, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-10-29", "t": "22:30", "h": "Kings of the Hill", "a": "Trip'n Balls", "hs": 5, "as": 2, "rink": "Somerville Rink"}, {"d": "2026-11-05", "t": "21:00", "h": "Boxed Wine Bandits", "a": "Royz II Men", "hs": 2, "as": 4, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-11-05", "t": "21:30", "h": "Bloomer Sooner", "a": "Pepperoni Nipples", "hs": 2, "as": 4, "rink": "Somerville Rink"}, {"d": "2026-11-05", "t": "22:00", "h": "Trip'n Balls", "a": "Wild Kitties", "hs": 1, "as": 5, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-11-05", "t": "22:00", "h": "PROOOST ZU RODDY", "a": "Kings of the Hill", "hs": 8, "as": 0, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-11-12", "t": "21:00", "h": "Sam's Jabrownies", "a": "Kings of the Hill", "hs": 3, "as": 4, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-11-12", "t": "21:30", "h": "Big Knobs", "a": "Wild Kitties", "hs": 2, "as": 2, "rink": "Somerville Rink"}, {"d": "2026-11-12", "t": "22:00", "h": "Trip'n Balls", "a": "Bloomer Sooner", "hs": 2, "as": 1, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-11-12", "t": "22:00", "h": "Boxed Wine Bandits", "a": "Pepperoni Nipples", "hs": 2, "as": 5, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-11-12", "t": "22:30", "h": "Royz II Men", "a": "PROOOST ZU RODDY", "hs": 2, "as": 7, "rink": "Somerville Rink"}, {"d": "2026-11-17", "t": "22:00", "h": "Big Knobs", "a": "Sam's Jabrownies", "hs": 0, "as": 4, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-11-19", "t": "21:00", "h": "Pepperoni Nipples", "a": "Trip'n Balls", "hs": 9, "as": 3, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-11-19", "t": "21:30", "h": "Kings of the Hill", "a": "Bloomer Sooner", "hs": 4, "as": 1, "rink": "Somerville Rink"}, {"d": "2026-11-19", "t": "22:00", "h": "Royz II Men", "a": "Big Knobs", "hs": 4, "as": 4, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-11-19", "t": "22:00", "h": "Sam's Jabrownies", "a": "PROOOST ZU RODDY", "hs": 3, "as": 3, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-11-19", "t": "22:30", "h": "Wild Kitties", "a": "Boxed Wine Bandits", "hs": 4, "as": 1, "rink": "Somerville Rink"}, {"d": "2026-12-03", "t": "21:00", "h": "Big Knobs", "a": "Boxed Wine Bandits", "hs": 3, "as": 3, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-12-03", "t": "21:30", "h": "Trip'n Balls", "a": "PROOOST ZU RODDY", "hs": 3, "as": 7, "rink": "Somerville Rink"}, {"d": "2026-12-03", "t": "22:00", "h": "Wild Kitties", "a": "Kings of the Hill", "hs": 2, "as": 2, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-12-03", "t": "22:00", "h": "Royz II Men", "a": "Pepperoni Nipples", "hs": 5, "as": 5, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-12-03", "t": "22:30", "h": "Sam's Jabrownies", "a": "Bloomer Sooner", "hs": 2, "as": 4, "rink": "Somerville Rink"}, {"d": "2026-12-10", "t": "21:00", "h": "Royz II Men", "a": "Sam's Jabrownies", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-12-10", "t": "21:30", "h": "Pepperoni Nipples", "a": "Big Knobs", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2026-12-10", "t": "22:00", "h": "Wild Kitties", "a": "Trip'n Balls", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-12-10", "t": "22:00", "h": "Boxed Wine Bandits", "a": "PROOOST ZU RODDY", "hs": null, "as": null, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-12-10", "t": "22:30", "h": "Kings of the Hill", "a": "Bloomer Sooner", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2026-12-17", "t": "21:00", "h": "Trip'n Balls", "a": "Bloomer Sooner", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-12-17", "t": "21:30", "h": "Boxed Wine Bandits", "a": "Kings of the Hill", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2026-12-17", "t": "22:00", "h": "Wild Kitties", "a": "Royz II Men", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2026-12-17", "t": "22:00", "h": "Pepperoni Nipples", "a": "Sam's Jabrownies", "hs": null, "as": null, "rink": "Cambridge - Simoni Rink"}, {"d": "2026-12-17", "t": "22:30", "h": "Big Knobs", "a": "PROOOST ZU RODDY", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2027-01-07", "t": "21:00", "h": "Trip'n Balls", "a": "Big Knobs", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2027-01-07", "t": "21:30", "h": "Bloomer Sooner", "a": "PROOOST ZU RODDY", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2027-01-07", "t": "22:00", "h": "Sam's Jabrownies", "a": "Kings of the Hill", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2027-01-07", "t": "22:00", "h": "Royz II Men", "a": "Boxed Wine Bandits", "hs": null, "as": null, "rink": "Cambridge - Simoni Rink"}, {"d": "2027-01-07", "t": "22:30", "h": "Wild Kitties", "a": "Pepperoni Nipples", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2027-01-14", "t": "21:00", "h": "PROOOST ZU RODDY", "a": "Wild Kitties", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2027-01-14", "t": "21:30", "h": "Sam's Jabrownies", "a": "Boxed Wine Bandits", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2027-01-14", "t": "22:00", "h": "Bloomer Sooner", "a": "Big Knobs", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2027-01-14", "t": "22:00", "h": "Kings of the Hill", "a": "Pepperoni Nipples", "hs": null, "as": null, "rink": "Cambridge - Simoni Rink"}, {"d": "2027-01-14", "t": "22:30", "h": "Trip'n Balls", "a": "Royz II Men", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2027-01-21", "t": "21:00", "h": "Royz II Men", "a": "Kings of the Hill", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2027-01-21", "t": "21:30", "h": "Big Knobs", "a": "Bloomer Sooner", "hs": null, "as": null, "rink": "Somerville Rink"}, {"d": "2027-01-21", "t": "22:00", "h": "Trip'n Balls", "a": "Boxed Wine Bandits", "hs": null, "as": null, "rink": "Cambridge - Simoni Rink"}, {"d": "2027-01-21", "t": "22:00", "h": "Pepperoni Nipples", "a": "PROOOST ZU RODDY", "hs": null, "as": null, "rink": "Charlestown - O'Neil Rink"}, {"d": "2027-01-21", "t": "22:30", "h": "Sam's Jabrownies", "a": "Wild Kitties", "hs": null, "as": null, "rink": "Somerville Rink"}];
+
+var KINGS="Kings of the Hill";
+function fmtDate(d){var p=d.split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]);
+  return dt.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
+function fmtTime(t){var p=t.split(":"),h=+p[0],ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+p[1]+" "+ap;}
+function resultFor(g,team){
+  if(g.hs===null)return null;
+  var mine=g.h===team?g.hs:g.as, theirs=g.h===team?g.as:g.hs;
+  return mine>theirs?"W":mine<theirs?"L":"T";}
+function form(team){
+  return GAMES.filter(function(g){return (g.h===team||g.a===team)&&g.hs!==null;})
+    .slice(-5).map(function(g){var r=resultFor(g,team);return '<i class="'+r+'">'+r+'</i>';}).join("");}
+
+/* individual player stats, Upper through Dec 3 */
+const SCORERS=[
+  {name:"Col, Jim",team:"Pepperoni Nipples",gp:6,g:9,a:11,pts:20,pim:0,ppg:0,shg:0,wg:1,rate:"3.33"},
+  {name:"Tob, Henry",team:"PROOOST ZU RODDY",gp:6,g:11,a:8,pts:19,pim:0,ppg:0,shg:0,wg:3,rate:"3.16"},
+  {name:"Bel, Alex",team:"Sam's Jabrownies",gp:7,g:9,a:5,pts:14,pim:0,ppg:0,shg:0,wg:2,rate:"2.00"},
+  {name:"Rap, Joseph",team:"Sam's Jabrownies",gp:7,g:7,a:7,pts:14,pim:4,ppg:0,shg:0,wg:1,rate:"2.00"},
+  {name:"And, Brendan",team:"Pepperoni Nipples",gp:5,g:6,a:7,pts:13,pim:0,ppg:0,shg:0,wg:0,rate:"2.60"},
+  {name:"Fin, Julian",team:"Pepperoni Nipples",gp:7,g:8,a:4,pts:12,pim:0,ppg:0,shg:0,wg:2,rate:"1.71"},
+  {name:"Bur, Dylan",team:"Royz II Men",gp:5,g:7,a:4,pts:11,pim:0,ppg:0,shg:0,wg:0,rate:"2.20"},
+  {name:"Gre, Robert",team:"Kings of the Hill",gp:7,g:6,a:5,pts:11,pim:0,ppg:0,shg:0,wg:1,rate:"1.57"},
+  {name:"O'L, Marshall",team:"Royz II Men",gp:7,g:5,a:6,pts:11,pim:0,ppg:0,shg:0,wg:0,rate:"1.57"},
+  {name:"Gor, Trent",team:"PROOOST ZU RODDY",gp:6,g:4,a:7,pts:11,pim:0,ppg:0,shg:0,wg:0,rate:"1.83"},
+  {name:"Cro, Maxwell",team:"Royz II Men",gp:7,g:5,a:5,pts:10,pim:0,ppg:0,shg:0,wg:1,rate:"1.42"},
+  {name:"Leo, Eric",team:"Royz II Men",gp:7,g:4,a:6,pts:10,pim:2,ppg:0,shg:0,wg:1,rate:"1.42"},
+  {name:"Car, Matthew",team:"Kings of the Hill",gp:7,g:4,a:6,pts:10,pim:0,ppg:0,shg:0,wg:0,rate:"1.42"},
+  {name:"Pon, Nicholas",team:"Pepperoni Nipples",gp:5,g:3,a:7,pts:10,pim:4,ppg:0,shg:0,wg:0,rate:"2.00"},
+  {name:"Sil, Cam",team:"Boxed Wine Bandits",gp:6,g:6,a:3,pts:9,pim:0,ppg:1,shg:0,wg:0,rate:"1.50"}
+];
+const GOALIES=[
+  {name:"Kle, Daniel",team:"PROOOST ZU RODDY",gp:5,w:4,l:0,t:1,ga:10,sa:61,gaa:"2.00",so:2,min:225,sv:".836",pim:0},
+  {name:"Bap, Anthony",team:"Wild Kitties",gp:7,w:2,l:2,t:3,ga:15,sa:0,gaa:"2.14",so:0,min:315,sv:"—",pim:0},
+  {name:"All, Jonathan",team:"Bloomer Sooner",gp:7,w:3,l:4,t:0,ga:17,sa:81,gaa:"2.42",so:1,min:315,sv:".790",pim:0},
+  {name:"Ian, Nicholas",team:"Pepperoni Nipples",gp:4,w:2,l:1,t:1,ga:12,sa:30,gaa:"3.01",so:0,min:179,sv:".600",pim:0},
+  {name:"Don, Mark",team:"Kings of the Hill",gp:5,w:3,l:1,t:1,ga:16,sa:33,gaa:"3.20",so:0,min:225,sv:".515",pim:0},
+  {name:"Bea, Owen",team:"Sam's Jabrownies",gp:4,w:2,l:1,t:1,ga:13,sa:0,gaa:"3.25",so:0,min:180,sv:"—",pim:0},
+  {name:"Boo, Ryan",team:"Big Knobs",gp:6,w:0,l:3,t:3,ga:21,sa:75,gaa:"3.53",so:0,min:267,sv:".720",pim:2},
+  {name:"Bea, Logan",team:"Royz II Men",gp:6,w:2,l:2,t:2,ga:24,sa:59,gaa:"4.01",so:0,min:269,sv:".593",pim:0},
+  {name:"Doo, Joe",team:"Boxed Wine Bandits",gp:2,w:0,l:1,t:1,ga:10,sa:40,gaa:"5.00",so:0,min:90,sv:".750",pim:0},
+  {name:"Owe, Benjamin",team:"Trip'n Balls",gp:1,w:0,l:1,t:0,ga:8,sa:0,gaa:"8.00",so:0,min:45,sv:"—",pim:0}
+];
+var scorerHtml="<tr><th>#</th><th>Player</th><th>GP</th><th>G</th><th>A</th><th>Pts</th>"+
+  '<th class="hideS">PIM</th><th class="hideS">PPG</th><th class="hideS">SHG</th><th class="hideS">WG</th><th>Pts/GP</th></tr>';
+SCORERS.forEach(function(p,i){
+  scorerHtml+='<tr'+(p.team===KINGS?' class="kings"':'')+'><td>'+(i+1)+'</td><td><span class="pname">'+p.name+
+    '</span><span class="pteam">'+p.team+'</span></td><td>'+p.gp+'</td><td>'+p.g+'</td><td>'+p.a+
+    '</td><td class="pts">'+p.pts+'</td><td class="hideS">'+p.pim+'</td><td class="hideS">'+p.ppg+
+    '</td><td class="hideS">'+p.shg+'</td><td class="hideS">'+p.wg+'</td><td>'+p.rate+"</td></tr>";});
+document.getElementById("scorers").innerHTML=scorerHtml;
+
+var goalieHtml="<tr><th>#</th><th>Goalie</th><th>GP</th><th>W-L-T</th><th>GAA</th><th>Sv%</th>"+
+  '<th class="hideS">GA</th><th class="hideS">SA</th><th>SO</th><th class="hideS">MIN</th><th class="hideS">PIM</th></tr>';
+GOALIES.forEach(function(p,i){
+  goalieHtml+='<tr'+(p.team===KINGS?' class="kings"':'')+'><td>'+(i+1)+'</td><td><span class="pname">'+p.name+
+    '</span><span class="pteam">'+p.team+'</span></td><td>'+p.gp+'</td><td>'+p.w+"-"+p.l+"-"+p.t+
+    '</td><td class="pts">'+p.gaa+'</td><td>'+p.sv+'</td><td class="hideS">'+p.ga+'</td><td class="hideS">'+
+    (p.sa===0?"—":p.sa)+'</td><td>'+p.so+'</td><td class="hideS">'+p.min+'</td><td class="hideS">'+p.pim+"</td></tr>";});
+document.getElementById("goalies").innerHTML=goalieHtml;
+
+/* calendar downloads and Google Calendar links */
+function pad2(n){return (n<10?"0":"")+n;}
+function gameParts(g,addMinutes){
+  var d=g.d.split("-"),t=g.t.split(":");
+  return new Date(Date.UTC(+d[0],+d[1]-1,+d[2],+t[0],+t[1]+(addMinutes||0)));}
+function localStamp(g,addMinutes){
+  var dt=gameParts(g,addMinutes);
+  return dt.getUTCFullYear()+pad2(dt.getUTCMonth()+1)+pad2(dt.getUTCDate())+"T"+
+    pad2(dt.getUTCHours())+pad2(dt.getUTCMinutes())+"00";}
+function tzOffsetMs(date){
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",
+    day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);
+  var v={};parts.forEach(function(p){v[p.type]=p.value;});
+  return Date.UTC(+v.year,+v.month-1,+v.day,+v.hour,+v.minute,+v.second)-Math.floor(date.getTime()/1000)*1000;}
+function easternInstant(g,addMinutes){
+  var wall=gameParts(g,addMinutes).getTime();
+  var instant=wall-tzOffsetMs(new Date(wall));
+  return wall-tzOffsetMs(new Date(instant));}
+function utcStamp(ms){
+  var dt=new Date(ms);
+  return dt.getUTCFullYear()+pad2(dt.getUTCMonth()+1)+pad2(dt.getUTCDate())+"T"+
+    pad2(dt.getUTCHours())+pad2(dt.getUTCMinutes())+pad2(dt.getUTCSeconds())+"Z";}
+function isUpcoming(g){return g.hs===null&&easternInstant(g,60)>Date.now();}
+function remainingGames(team){
+  return GAMES.filter(function(g){return (g.h===team||g.a===team)&&isUpcoming(g);});}
+function eventTitle(g){return g.h+" vs "+g.a;}
+function eventDetails(g){
+  return "StinkySocks Greater Boston Draft League · Upper\nHome: "+g.h+"\nAway: "+g.a;}
+function googleCalUrl(g){
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"+
+    "&text="+encodeURIComponent(eventTitle(g))+
+    "&dates="+utcStamp(easternInstant(g,0))+"/"+utcStamp(easternInstant(g,60))+
+    "&details="+encodeURIComponent(eventDetails(g))+
+    "&location="+encodeURIComponent(g.rink);}
+function icsEscape(s){
+  return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");}
+function teamAbbr(name){
+  var t=TEAMS.filter(function(x){return x.name===name;})[0];
+  return t?t.abbr:name.replace(/[^A-Za-z0-9]/g,"");}
+function buildIcs(games){
+  var stamp=utcStamp(Date.now());
+  var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kings of the Hill//StinkySocks Schedule//EN",
+    "CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VTIMEZONE","TZID:America/New_York",
+    "X-LIC-LOCATION:America/New_York","BEGIN:DAYLIGHT","TZOFFSETFROM:-0500","TZOFFSETTO:-0400",
+    "TZNAME:EDT","DTSTART:19700308T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU","END:DAYLIGHT",
+    "BEGIN:STANDARD","TZOFFSETFROM:-0400","TZOFFSETTO:-0500","TZNAME:EST",
+    "DTSTART:19701101T020000","RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU","END:STANDARD","END:VTIMEZONE"];
+  games.forEach(function(g){
+    lines.push("BEGIN:VEVENT",
+      "UID:stinkysocks-upper-"+localStamp(g,0)+"-"+teamAbbr(g.h)+"-"+teamAbbr(g.a)+"@mens-league-team",
+      "DTSTAMP:"+stamp,
+      "DTSTART;TZID=America/New_York:"+localStamp(g,0),
+      "DTEND;TZID=America/New_York:"+localStamp(g,60),
+      "SUMMARY:"+icsEscape(eventTitle(g)),
+      "LOCATION:"+icsEscape(g.rink),
+      "DESCRIPTION:"+icsEscape(eventDetails(g)),
+      "END:VEVENT");});
+  lines.push("END:VCALENDAR");
+  return lines.map(function(line){
+    var out="";
+    while(line.length>73){out+=line.slice(0,73)+"\r\n ";line=line.slice(73);}
+    return out+line;}).join("\r\n")+"\r\n";}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function downloadIcs(games,filename){
+  if(!games.length)return;
+  var blob=new Blob([buildIcs(games)],{type:"text/calendar;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+document.getElementById("downloadKings").addEventListener("click",function(){
+  downloadIcs(remainingGames(KINGS),"kings-of-the-hill-remaining-games.ics");});
+var nextKings=remainingGames(KINGS)[0];
+if(nextKings)document.getElementById("googleNext").href=googleCalUrl(nextKings);
+/* standings */
+var html="<tr><th>#</th><th>Team</th><th>GP</th><th>W</th><th>L</th><th>T</th>"+
+  '<th class="hideS">GF</th><th class="hideS">GA</th><th>Diff</th><th>Pts</th><th class="hideS">Form</th></tr>';
+TEAMS.forEach(function(t,i){
+  html+='<tr'+(t.name===KINGS?' class="kings"':'')+'><td>'+(i+1)+'</td><td>'+t.name+'</td><td>'+t.gp+
+  '</td><td>'+t.w+'</td><td>'+t.l+'</td><td>'+t.t+'</td><td class="hideS">'+t.gf+'</td><td class="hideS">'+t.ga+
+  '</td><td>'+(t.diff>0?"+"+t.diff:t.diff)+'</td><td class="pts">'+t.pts+'</td><td class="hideS"><span class="form">'+form(t.name)+"</span></td></tr>";});
+document.getElementById("standings").innerHTML=html;
+
+/* one team's game rows, from that team's point of view */
+var DENIER='<div class="denial"><div class="denier">'+
+  '<svg class="critter" viewBox="0 0 48 52" aria-hidden="true" focusable="false">'+
+  '<rect class="foot foot-l" x="14" y="41" width="7" height="9" rx="3.5" fill="#10202f"/>'+
+  '<rect class="foot foot-r" x="27" y="41" width="7" height="9" rx="3.5" fill="#10202f"/>'+
+  '<ellipse cx="24" cy="26" rx="19" ry="20" fill="#e8a81c" stroke="#10202f" stroke-width="2.5"/>'+
+  '<ellipse cx="24" cy="37" rx="10" ry="7.5" fill="#ffffff" opacity=".55"/>'+
+  '<path d="M19 8 Q21 2 24 6 Q27 1 29 7" fill="none" stroke="#10202f" stroke-width="2.5" stroke-linecap="round"/>'+
+  '<g class="arm-wave"><path d="M40 31 Q47 25 46 17" fill="none" stroke="#10202f" stroke-width="4" stroke-linecap="round"/>'+
+  '<circle cx="46" cy="15" r="4" fill="#e8a81c" stroke="#10202f" stroke-width="2"/></g>'+
+  '<path d="M13 15 L20 18 M35 15 L28 18" stroke="#10202f" stroke-width="2.5" stroke-linecap="round"/>'+
+  '<circle cx="17" cy="23" r="4.5" fill="#ffffff"/><circle cx="31" cy="23" r="4.5" fill="#ffffff"/>'+
+  '<circle cx="19" cy="23" r="2.2" fill="#10202f"/><circle cx="33" cy="23" r="2.2" fill="#10202f"/>'+
+  '<path d="M19 35 Q24 32.5 29 35" fill="none" stroke="#10202f" stroke-width="2.5" stroke-linecap="round"/></svg>'+
+  '<span class="denial-bubble">No, this didn’t happen.</span></div></div>';
+function teamRows(team){
+  return GAMES.map(function(g,i){return {g:g,i:i};})
+    .filter(function(x){return x.g.h===team||x.g.a===team;}).map(function(x){
+    var g=x.g, home=g.h===team, opp=home?g.a:g.h, r=resultFor(g,team);
+    var score=g.hs===null?fmtTime(g.t):(home?g.hs+"–"+g.as:g.as+"–"+g.hs);
+    var denied=team===KINGS&&g.d==="2026-11-05"&&g.hs===8&&g.as===0;
+    return '<div class="game'+(g.hs===null?" upcoming":"")+(denied?" denied":"")+'"><div class="date">'+fmtDate(g.d)+
+      "<small>"+fmtTime(g.t)+'</small></div><div class="opp">'+(home?"vs ":"at ")+opp+
+      "<small>"+g.rink+"</small></div>"+'<div class="score"><span class="score-num">'+score+"</span>"+
+      (r?'<span class="badge '+r+'">'+r+"</span>":"")+"</div>"+(denied?DENIER:"")+"</div>";}).join("");}
+document.getElementById("kingsGames").innerHTML=teamRows(KINGS);
+
+/* goals chart */
+document.getElementById("chart").innerHTML=GAMES
+  .filter(function(g){return (g.h===KINGS||g.a===KINGS)&&g.hs!==null;})
+  .map(function(g){var gf=g.h===KINGS?g.hs:g.as, ga=g.h===KINGS?g.as:g.hs;
+    var p=g.d.split("-");
+    return '<div class="bar"><div class="pair"><div class="gf" style="height:'+(gf*10+4)+'px" title="GF '+gf+
+      '"></div><div class="ga" style="height:'+(ga*10+4)+'px" title="GA '+ga+'"></div></div><small>'+
+      (+p[1])+"/"+(+p[2])+"</small></div>";}).join("");
+
+/* team explorer */
+var chips=document.getElementById("chips");
+TEAMS.forEach(function(t){
+  var b=document.createElement("button");b.textContent=t.name;b.type="button";
+  b.setAttribute("aria-pressed",t.name===KINGS?"true":"false");
+  b.onclick=function(){selectTeam(t.name);};
+  chips.appendChild(b);});
+function selectTeam(name){
+  var t=TEAMS.filter(function(x){return x.name===name;})[0];
+  var rank=TEAMS.indexOf(t)+1;
+  document.getElementById("teamName").textContent=name;
+  document.getElementById("teamLine").textContent="#"+rank+" · "+t.w+"-"+t.l+"-"+t.t+" · "+t.pts+
+    " pts · "+t.gf+" GF, "+t.ga+" GA ("+(t.diff>0?"+"+t.diff:t.diff)+")";
+  document.getElementById("teamGames").innerHTML=teamRows(name);
+  Array.prototype.forEach.call(chips.children,function(b){
+    b.setAttribute("aria-pressed",b.textContent===name?"true":"false");});}
+selectTeam(KINGS);
+
+/* full league list */
+document.getElementById("leagueGames").innerHTML=GAMES.map(function(g){
+  return '<div class="game'+(g.hs===null?" upcoming":"")+'"><div class="date">'+fmtDate(g.d)+
+    "<small>"+fmtTime(g.t)+'</small></div><div class="opp">'+g.h+" vs "+g.a+
+    "<small>"+g.rink+'</small></div><div class="score">'+
+    (g.hs===null?"—":g.hs+"–"+g.as)+"</div></div>";}).join("");
+</script>
+</body>
+</html>
