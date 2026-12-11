@@ -171,154 +171,18 @@ summary{font-weight:800;cursor:pointer;padding:12px 2px;min-height:40px}
 .tv-run .run-total strong{color:var(--gold);font-weight:900}
 .tv-run .pred-game{border-bottom-color:rgba(191,224,242,.3)}
 .tv-run .pred-team small,.tv-run .pred-xg{color:var(--ice)}
-/* ---- '93 intro video (first visit only): short, top-down, not a game ---- */
-html.arcade-lock,html.arcade-lock body{overflow:hidden}
-.arcade{--player-w:min(215px,36vw);--skate-end:clamp(110px,44vw,660px);--player-y:52%;--net-y:55%;--net-w:min(104px,22vw);
-  position:fixed;inset:0;z-index:1000;background:#071426;color:#fff;overflow:hidden;
-  font-family:"Press Start 2P",monospace;transition:transform .7s cubic-bezier(.65,0,.25,1)}
-@media(max-width:640px){.arcade{--player-w:31vw;--skate-end:38vw;--player-y:56%;--net-y:58%;--net-w:74px}}
-.arcade[hidden]{display:none}
-.arcade.leaving{transform:translateY(-101%);box-shadow:0 22px 60px rgba(0,0,0,.6)}
-html.arcade-exit .hero,html.arcade-exit main{animation:site-slide-up .7s cubic-bezier(.65,0,.25,1) both}
-@keyframes site-slide-up{from{transform:translateY(10vh)}to{transform:translateY(0)}}
-.arcade::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
-.arcade-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* overhead rink, Gretzky-style: boards frame the whole sheet of ice */
-.arcade-rink{position:absolute;inset:12px;z-index:1;border-radius:52px;overflow:hidden;
-  border:9px solid #f4f7fa;box-shadow:inset 0 0 0 5px #e8a81c,inset 0 0 90px rgba(36,86,126,.35),0 18px 50px rgba(0,0,0,.5);
-  background:
-    repeating-linear-gradient(97deg,rgba(255,255,255,.35) 0 1px,transparent 1px 17px),
-    repeating-linear-gradient(4deg,rgba(140,190,225,.16) 0 2px,transparent 2px 26px),
-    linear-gradient(160deg,#eef8fe 0%,#cfeaf8 48%,#a5d2ee 100%)}
-.arcade-rink svg{display:block;width:100%;height:100%}
-.arcade-titleblock{position:absolute;top:clamp(60px,6%,86px);left:12px;right:12px;z-index:5;text-align:center;pointer-events:none}
-.arcade.playing .arcade-titleblock{animation:title-in .45s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes title-in{from{opacity:0;transform:translateY(-26px) scale(.92)}to{opacity:1;transform:none}}
-.arcade-kicker{color:#c8102e;font-size:clamp(.52rem,2vw,.75rem);letter-spacing:.16em;
-  text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff}
-.arcade-title{margin-top:8px;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-style:italic;
-  font-size:clamp(1.9rem,7vw,5.2rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
-.arcade-title-text{background:linear-gradient(180deg,#2e6ea6 0%,#123a5f 46%,#071426 54%,#2e6ea6 78%,#0b1e33 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-text-stroke:1.5px rgba(255,255,255,.8)}
-.arcade-year{display:inline-block;vertical-align:.5em;margin-left:.1em;padding:.32em .26em;
-  font-family:"Press Start 2P",monospace;font-style:normal;font-size:.30em;line-height:1;color:#fff;
-  -webkit-text-fill-color:#fff;background:#c8102e;border:.14em solid #fff;border-radius:.18em;
-  transform:rotate(-8deg);box-shadow:0 .14em 0 rgba(0,0,0,.35)}
-.arcade-tagline{display:inline-block;margin-top:12px;background:#0b1e33;color:#bfe0f2;
-  padding:8px 14px;border-radius:999px;font-size:clamp(.55rem,2.4vw,.85rem);letter-spacing:.05em}
-.arcade.goal .arcade-title{animation:title-punch .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes title-punch{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
-.arcade-goal{position:absolute;left:0;right:0;top:36%;z-index:6;text-align:center;pointer-events:none;
-  font-size:clamp(2.4rem,10vw,5rem);color:#ffd60a;opacity:0;transform:scale(.4);
-  text-shadow:4px 4px 0 #c8102e,8px 8px 0 rgba(11,30,51,.5)}
-.arcade.goal .arcade-goal{animation:goal-pop .45s cubic-bezier(.2,1.6,.4,1) forwards,goal-flash .45s steps(1,end) .45s infinite alternate}
-@keyframes goal-pop{to{opacity:1;transform:scale(1) rotate(-2deg)}}
-@keyframes goal-flash{from{color:#ffd60a}to{color:#ffffff}}
-/* main skater, seen from above: helmet, jersey back, gloves, stick, skates */
-.arcade-player{position:absolute;left:0;top:var(--player-y);width:var(--player-w);z-index:4;will-change:transform}
-.arcade-player svg,.arcade-defender svg,.arcade-net svg{display:block;width:100%;height:auto}
-.arcade.playing .arcade-player{animation:player-path 2.95s ease-out forwards}
-@keyframes player-path{
-  0%{transform:translate(-32vw,7vh) rotate(5deg)}
-  18%{transform:translate(9vw,1vh) rotate(-2deg)}
-  34%{transform:translate(25vw,5vh) rotate(3deg)}
-  44%{transform:translate(36vw,0) rotate(-4deg)}
-  50%{transform:translate(var(--skate-end),1vh) rotate(-7deg)}
-  55%{transform:translate(calc(var(--skate-end) + 1.5vw),0) rotate(5deg)}
-  68%{transform:translate(calc(var(--skate-end) + 3.5vw),-1.5vh) rotate(-3deg)}
-  100%{transform:translate(calc(var(--skate-end) + 5vw),0) rotate(0)}}
-.arcade-player .leg-a{transform-box:fill-box;transform-origin:88% 30%;animation:stride-a .24s ease-in-out infinite alternate}
-.arcade-player .leg-b{transform-box:fill-box;transform-origin:88% 70%;animation:stride-b .24s ease-in-out infinite alternate}
-@keyframes stride-a{from{transform:rotate(-11deg)}to{transform:rotate(9deg)}}
-@keyframes stride-b{from{transform:rotate(10deg)}to{transform:rotate(-10deg)}}
-.arcade.goal .arcade-player .leg-a,.arcade.goal .arcade-player .leg-b{animation-play-state:paused}
-.arcade-player .arm-stick{transform-box:fill-box;transform-origin:12% 42%}
-.arcade.playing .arcade-player .arm-stick{animation:stick-work 2.95s ease-in-out forwards}
-@keyframes stick-work{
-  0%,14%,28%,40%{transform:rotate(-5deg)}
-  7%,21%,34%,46%{transform:rotate(5deg)}
-  50%{transform:rotate(-20deg)}
-  55%{transform:rotate(16deg)}
-  66%,100%{transform:rotate(-38deg)}}
-.arcade-player .carry-puck{transform-box:fill-box}
-.arcade.playing .arcade-player .carry-puck{animation:carry 2.95s linear forwards}
-@keyframes carry{
-  0%,14%,28%,40%{transform:translateY(-5px);opacity:1}
-  7%,21%,34%,46%{transform:translateY(6px);opacity:1}
-  49%{transform:translateY(0);opacity:1}
-  50%,100%{opacity:0}}
-/* defender who bites on the deke */
-.arcade-defender{position:absolute;left:63vw;top:31%;width:min(120px,20vw);z-index:3;will-change:transform}
-@media(max-width:640px){.arcade-defender{left:59vw;top:37%;width:76px}}
-.arcade.playing .arcade-defender{animation:defender-deked 2.95s ease-out forwards}
-@keyframes defender-deked{
-  0%{transform:translate(6vw,-2vh) rotate(160deg)}
-  30%{transform:translate(0,1vh) rotate(168deg)}
-  42%{transform:translate(-2vw,3vh) rotate(150deg)}
-  52%{transform:translate(1vw,7vh) rotate(235deg)}
-  62%,100%{transform:translate(2vw,9vh) rotate(248deg)}}
-/* net from above + goal light */
-.arcade-net{position:absolute;right:2.6%;top:var(--net-y);width:var(--net-w);z-index:4;transform:translateY(-50%)}
-.arcade.goal .arcade-net{animation:net-shake .45s ease-in-out}
-@keyframes net-shake{0%,100%{transform:translateY(-50%)}30%{transform:translate(4px,-50%)}60%{transform:translate(-3px,-50%)}}
-.arcade-goallight{position:absolute;z-index:4;width:24px;height:24px;border-radius:50%;
-  right:5.5%;top:calc(var(--net-y) - 96px);background:#7a0d1d;border:3px solid #2b0a0e}
-@media(max-width:640px){.arcade-goallight{top:calc(var(--net-y) - 74px);width:20px;height:20px}}
-.arcade.goal .arcade-goallight{background:#ff2038;box-shadow:0 0 34px 12px rgba(255,32,56,.75);
-  animation:goal-light .4s steps(1,end) infinite alternate}
-@keyframes goal-light{from{filter:brightness(1.35)}to{filter:brightness(.75)}}
-.arcade-puck{position:absolute;z-index:4;width:17px;height:17px;border-radius:50%;opacity:0;
-  left:calc(var(--skate-end) + var(--player-w)*.9);top:calc(var(--player-y) + var(--player-w)*.66);
-  background:radial-gradient(circle at 38% 32%,#555 0%,#0a0a0a 62%);box-shadow:-16px 3px 0 -6px rgba(10,10,10,.35),0 3px 5px rgba(11,30,51,.4)}
-.arcade.playing .arcade-puck{animation:puck-shot 2.95s linear forwards}
-@keyframes puck-shot{
-  0%,49%{left:calc(var(--skate-end) + var(--player-w)*.9);top:calc(var(--player-y) + var(--player-w)*.66);opacity:0}
-  50%{opacity:1}
-  58%,100%{left:calc(100% - 64px);top:calc(var(--net-y) - 9px);opacity:1}}
-@media(max-width:640px){@keyframes puck-shot{
-  0%,49%{left:calc(var(--skate-end) + var(--player-w)*.9);top:calc(var(--player-y) + var(--player-w)*.66);opacity:0}
-  50%{opacity:1}
-  58%,100%{left:calc(100% - 50px);top:calc(var(--net-y) - 9px);opacity:1}}}
-.arcade-confetti{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
-.arcade-confetti i{position:absolute;width:9px;height:9px;display:block}
-/* broadcast chrome: bug, sound pill, skip, video progress */
-.arcade-bug{position:absolute;z-index:21;top:max(22px,env(safe-area-inset-top,0px));left:22px;
-  background:rgba(11,30,51,.88);color:#fff;border-radius:8px;padding:10px 12px;
-  font-size:.55rem;letter-spacing:.06em;pointer-events:none}
-.arcade-bug b{color:#ff4757}
-@media(max-width:640px){.arcade-bug{display:none}}
-.arcade-sound{position:absolute;z-index:21;left:50%;transform:translateX(-50%);
-  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 26px);
-  font-family:"Press Start 2P",monospace;font-size:.62rem;color:#0b1e33;background:#ffd60a;
-  border:3px solid #0b1e33;border-radius:999px;padding:13px 18px;cursor:pointer;min-height:44px;
-  box-shadow:0 5px 0 rgba(11,30,51,.55);animation:sound-pulse 1s ease-in-out infinite alternate}
-.arcade-sound[hidden]{display:none}
-.arcade-sound:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@keyframes sound-pulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.05)}}
-.arcade-skip{position:absolute;z-index:21;top:max(22px,env(safe-area-inset-top,0px));right:22px;
-  font-family:"Press Start 2P",monospace;font-size:.58rem;color:#fff;background:rgba(11,30,51,.72);
-  border:2px solid rgba(255,255,255,.75);border-radius:8px;padding:12px;cursor:pointer;min-height:44px}
-.arcade-skip:focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
-.arcade-progress{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:21;background:rgba(11,30,51,.35)}
-.arcade-progress i{display:block;height:100%;width:0;background:#c8102e}
-.arcade.playing .arcade-progress i{animation:video-progress 2.95s linear forwards}
-@keyframes video-progress{from{width:0}to{width:100%}}
-@media(prefers-reduced-motion:reduce){
-  .arcade{transition:opacity .25s ease}
-  .arcade.leaving{transform:none;opacity:0}
-  html.arcade-exit .hero,html.arcade-exit main{animation:none}
-  .arcade.playing .arcade-titleblock,.arcade.playing .arcade-player,.arcade.playing .arcade-defender,
-  .arcade.playing .arcade-player .arm-stick,.arcade.playing .arcade-player .carry-puck,
-  .arcade.playing .arcade-puck,.arcade.playing .arcade-progress i,.arcade-sound{animation:none}
-  .arcade-player{transform:translateX(var(--skate-end))}
-  .arcade-player .leg-a,.arcade-player .leg-b{animation:none}
-  .arcade-puck{opacity:0}
-  .arcade.goal .arcade-goal{animation:none;opacity:1;transform:rotate(-2deg)}
-  .arcade.goal .arcade-title,.arcade.goal .arcade-net,.arcade.goal .arcade-goallight{animation:none}
-  .arcade-progress i{width:100%}
-}
+/* ---- retro title card: shows briefly on load, tap to skip ---- */
+html.title-lock,html.title-lock body{overflow:hidden}
+.title-card{position:fixed;inset:0;z-index:1000;background:#071426;color:#fff;
+  display:grid;place-items:center;padding:24px;cursor:pointer;
+  transition:opacity .2s ease}
+.title-card[hidden]{display:none}
+.title-card.leaving{opacity:0;pointer-events:none}
+.title-card-text{margin:0;max-width:12ch;text-align:center;text-transform:none;
+  font-family:"Press Start 2P",monospace;font-weight:400;
+  font-size:clamp(1.6rem,7vw,3.6rem);line-height:1.55;letter-spacing:.02em;
+  color:#ffd60a;text-shadow:4px 4px 0 #c8102e,8px 8px 0 rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:reduce){.title-card{transition:none}}
 
 /* ---- separate pages: one view at a time ---- */
 [data-page][hidden]{display:none!important}
@@ -562,16 +426,6 @@ td:nth-child(2){overflow-wrap:break-word}
   .sheet-table th,.sheet-table td{font-size:.98rem}
 }
 
-/* short landscape screens (phones on their side): shrink the intro to fit */
-@media(max-height:500px) and (orientation:landscape){
-  .arcade{--player-w:min(190px,44vh);--player-y:54%;--net-y:57%;--net-w:min(84px,22vh)}
-  .arcade-titleblock{top:30px}
-  .arcade-title{font-size:clamp(1.5rem,9vh,2.6rem)}
-  .arcade-tagline{margin-top:6px;padding:5px 10px}
-  .arcade-defender{width:min(110px,30vh)}
-  .arcade-bug{display:none}
-  .arcade-sound{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);padding:10px 14px}
-}
 
 /* ---- team logos (from the league site) ---- */
 .team-logo{flex:none;width:30px;height:30px;object-fit:contain;border-radius:7px;
@@ -646,392 +500,28 @@ td:nth-child(2){overflow-wrap:break-word}
 </style>
 </head>
 <body>
-<div class="arcade" id="arcadeIntro" role="dialog" aria-modal="true" aria-label="Stinky Socks '93 intro video">
-  <div class="arcade-rink" aria-hidden="true">
-    <svg viewBox="0 0 1000 620" preserveAspectRatio="none" focusable="false">
-      <rect x="238" y="0" width="36" height="620" fill="#24567e" opacity=".5"/>
-      <rect x="648" y="0" width="36" height="620" fill="#24567e" opacity=".5"/>
-      <rect x="452" y="0" width="11" height="620" fill="#c8102e" opacity=".55"/>
-      <rect x="902" y="0" width="6" height="620" fill="#c8102e" opacity=".6"/>
-      <rect x="92" y="0" width="6" height="620" fill="#c8102e" opacity=".45"/>
-      <circle cx="457" cy="310" r="82" fill="none" stroke="#24567e" stroke-width="6" opacity=".55"/>
-      <circle cx="457" cy="310" r="13" fill="#24567e" opacity=".65"/>
-      <g fill="none" stroke="#c8102e" stroke-width="6" opacity=".5">
-        <circle cx="795" cy="145" r="74"/><circle cx="795" cy="475" r="74"/>
-        <circle cx="175" cy="145" r="74"/><circle cx="175" cy="475" r="74"/>
-      </g>
-      <g fill="#c8102e" opacity=".65">
-        <circle cx="795" cy="145" r="12"/><circle cx="795" cy="475" r="12"/>
-        <circle cx="175" cy="145" r="12"/><circle cx="175" cy="475" r="12"/>
-      </g>
-      <g stroke="#c8102e" stroke-width="7" opacity=".5">
-        <path d="M735 92 v34 M855 92 v34 M735 164 v34 M855 164 v34"/>
-        <path d="M735 422 v34 M855 422 v34 M735 494 v34 M855 494 v34"/>
-      </g>
-      <path d="M905 276 A64 64 0 0 0 905 404 Z" fill="#7fb8dd" opacity=".55"/>
-      <path d="M905 276 A64 64 0 0 0 905 404" fill="none" stroke="#c8102e" stroke-width="5" opacity=".6"/>
-      <path d="M905 292 L988 246 M905 388 L988 434" stroke="#c8102e" stroke-width="5" opacity=".55"/>
-      <path d="M120 540 q120 -26 240 0 M560 86 q130 -22 250 4" fill="none" stroke="#ffffff" stroke-width="4" opacity=".5"/>
-    </svg>
-  </div>
-  <div class="arcade-titleblock">
-    <div class="arcade-kicker">THURSDAY NIGHT DRAFT LEAGUE</div>
-    <div class="arcade-title"><span class="arcade-title-text">Stinky Socks</span><span class="arcade-year">'93</span></div>
-    <div><span class="arcade-tagline">99% HOCKEY · 1% LAUNDRY</span></div>
-  </div>
-  <div class="arcade-goal" aria-hidden="true">GOAL!</div>
-  <div class="arcade-goallight" aria-hidden="true"></div>
-  <div class="arcade-net" aria-hidden="true">
-    <svg viewBox="0 0 120 140" focusable="false">
-      <defs>
-        <pattern id="arcadeMesh" width="9" height="9" patternUnits="userSpaceOnUse">
-          <path d="M0 0 L9 9 M9 0 L0 9" stroke="rgba(90,120,145,.8)" stroke-width="1.1"/>
-        </pattern>
-      </defs>
-      <polygon points="16,18 88,40 88,100 16,122" fill="rgba(255,255,255,.75)"/>
-      <polygon points="16,18 88,40 88,100 16,122" fill="url(#arcadeMesh)"/>
-      <polygon points="16,18 88,40 88,100 16,122" fill="none" stroke="#c8102e" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M16 18 V122" stroke="#e01e37" stroke-width="9" stroke-linecap="round"/>
-      <circle cx="16" cy="18" r="7" fill="#c8102e"/><circle cx="16" cy="122" r="7" fill="#c8102e"/>
-    </svg>
-  </div>
-  <div class="arcade-defender" aria-hidden="true">
-    <svg viewBox="0 0 240 200" focusable="false">
-      <ellipse cx="112" cy="112" rx="86" ry="58" fill="rgba(11,30,51,.18)"/>
-      <g>
-        <path d="M84 66 L34 34" stroke="#5a1020" stroke-width="24" stroke-linecap="round"/>
-        <path d="M84 134 L34 166" stroke="#5a1020" stroke-width="24" stroke-linecap="round"/>
-        <path d="M48 44 L30 30 M48 156 L30 170" stroke="#f4f7fa" stroke-width="7" stroke-linecap="round"/>
-        <rect x="12" y="20" width="30" height="15" rx="5" fill="#10202f" transform="rotate(-38 27 27)"/>
-        <rect x="12" y="165" width="30" height="15" rx="5" fill="#10202f" transform="rotate(38 27 172)"/>
-        <path d="M6 14 L34 40 M6 186 L34 160" stroke="#dfeaf2" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <ellipse cx="92" cy="100" rx="34" ry="52" fill="#5a1020"/>
-      <path d="M104 40 Q158 34 172 72 L176 128 Q158 166 104 160 Q76 148 74 100 Q76 52 104 40 Z" fill="#c8102e" stroke="#5a1020" stroke-width="5"/>
-      <path d="M84 58 Q76 100 84 142 M160 52 Q172 100 160 148" fill="none" stroke="#ffffff" stroke-width="8" opacity=".9"/>
-      <text x="122" y="122" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="58" font-weight="900" font-style="italic" fill="#ffffff">4</text>
-      <path d="M150 52 L196 78 M150 148 L196 122" stroke="#c8102e" stroke-width="24" stroke-linecap="round"/>
-      <circle cx="200" cy="80" r="16" fill="#f4f7fa" stroke="#5a1020" stroke-width="4"/>
-      <circle cx="200" cy="120" r="16" fill="#f4f7fa" stroke="#5a1020" stroke-width="4"/>
-      <path d="M196 76 L232 150" stroke="#7a4a21" stroke-width="8" stroke-linecap="round"/>
-      <path d="M232 150 L210 168" stroke="#10202f" stroke-width="10" stroke-linecap="round"/>
-      <circle cx="188" cy="100" r="27" fill="#f4f7fa" stroke="#5a1020" stroke-width="5"/>
-      <path d="M164 100 H212" stroke="#c8102e" stroke-width="9"/>
-      <path d="M206 82 Q222 100 206 118" fill="none" stroke="#9db2c4" stroke-width="5"/>
-    </svg>
-  </div>
-  <div class="arcade-puck" aria-hidden="true"></div>
-  <div class="arcade-player" aria-hidden="true">
-    <svg viewBox="0 0 240 200" focusable="false">
-      <ellipse cx="112" cy="114" rx="88" ry="60" fill="rgba(11,30,51,.20)"/>
-      <g class="leg-a">
-        <path d="M86 68 L36 34" stroke="#122e4d" stroke-width="25" stroke-linecap="round"/>
-        <path d="M54 50 L40 40" stroke="#e8a81c" stroke-width="10" stroke-linecap="round"/>
-        <path d="M48 46 L32 34" stroke="#f4f7fa" stroke-width="5" stroke-linecap="round"/>
-        <rect x="12" y="20" width="32" height="16" rx="5" fill="#10202f" transform="rotate(-38 28 28)"/>
-        <path d="M5 13 L36 42" stroke="#e8f1f8" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <g class="leg-b">
-        <path d="M86 132 L36 166" stroke="#122e4d" stroke-width="25" stroke-linecap="round"/>
-        <path d="M54 150 L40 160" stroke="#e8a81c" stroke-width="10" stroke-linecap="round"/>
-        <path d="M48 154 L32 166" stroke="#f4f7fa" stroke-width="5" stroke-linecap="round"/>
-        <rect x="12" y="164" width="32" height="16" rx="5" fill="#10202f" transform="rotate(38 28 172)"/>
-        <path d="M5 187 L36 158" stroke="#e8f1f8" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <ellipse cx="92" cy="100" rx="35" ry="53" fill="#0b1e33"/>
-      <path d="M104 38 Q160 32 174 72 L178 128 Q160 168 104 162 Q74 150 72 100 Q74 50 104 38 Z" fill="#123a5f" stroke="#071426" stroke-width="5"/>
-      <path d="M82 56 Q74 100 82 144" fill="none" stroke="#e8a81c" stroke-width="9"/>
-      <path d="M162 50 Q176 100 162 150" fill="none" stroke="#ffffff" stroke-width="8" opacity=".92"/>
-      <circle cx="112" cy="46" r="17" fill="#123a5f" stroke="#071426" stroke-width="4"/>
-      <circle cx="112" cy="154" r="17" fill="#123a5f" stroke="#071426" stroke-width="4"/>
-      <path d="M98 40 Q112 34 126 40 M98 160 Q112 166 126 160" fill="none" stroke="#e8a81c" stroke-width="6" stroke-linecap="round"/>
-      <text x="118" y="84" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="17" font-weight="900" letter-spacing="3" fill="#bfe0f2">STINKY</text>
-      <text x="120" y="138" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="56" font-weight="900" font-style="italic" fill="#ffffff" stroke="#e8a81c" stroke-width="1.6">93</text>
-      <g class="arm-stick">
-        <path d="M148 50 L194 74" stroke="#123a5f" stroke-width="25" stroke-linecap="round"/>
-        <path d="M148 150 L192 128" stroke="#123a5f" stroke-width="25" stroke-linecap="round"/>
-        <path d="M168 60 L182 68 M168 140 L182 132" stroke="#e8a81c" stroke-width="8" stroke-linecap="round"/>
-        <path d="M196 72 L230 154" stroke="#7a4a21" stroke-width="10" stroke-linecap="round"/>
-        <path d="M228 152 L204 172" stroke="#10202f" stroke-width="11" stroke-linecap="round"/>
-        <path d="M222 158 L210 167" stroke="#f4f7fa" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="198" cy="76" r="17" fill="#0b1e33" stroke="#e8a81c" stroke-width="4"/>
-        <circle cx="194" cy="126" r="17" fill="#0b1e33" stroke="#e8a81c" stroke-width="4"/>
-        <path d="M188 68 Q198 76 188 84 M184 118 Q194 126 184 134" fill="none" stroke="#e8a81c" stroke-width="3.5"/>
-        <circle class="carry-puck" cx="216" cy="166" r="11" fill="#0a0a0a"/>
-      </g>
-      <circle cx="190" cy="100" r="28" fill="#e8a81c" stroke="#071426" stroke-width="5"/>
-      <path d="M164 100 H216" stroke="#0b1e33" stroke-width="6"/>
-      <path d="M176 76 Q190 68 204 76 M176 124 Q190 132 204 124" fill="none" stroke="#0b1e33" stroke-width="4" opacity=".55"/>
-      <path d="M208 80 Q226 100 208 120" fill="none" stroke="#bfe0f2" stroke-width="6"/>
-      <circle cx="190" cy="100" r="5" fill="#0b1e33"/>
-    </svg>
-  </div>
-  <div class="arcade-confetti" id="arcadeConfetti" aria-hidden="true"></div>
-  <div class="arcade-bug" aria-hidden="true"><b>●</b> THU NIGHT HOCKEY</div>
-  <button class="arcade-sound" id="arcadeSound" type="button">♪ TAP FOR SOUND</button>
-  <button class="arcade-skip" id="arcadeSkip" type="button" aria-label="Skip intro">SKIP ▸</button>
-  <div class="arcade-progress" aria-hidden="true"><i></i></div>
-  <span class="arcade-sr" aria-live="polite" id="arcadeLive"></span>
-</div>
-<noscript><style>.arcade{display:none}</style></noscript>
+<div class="title-card" id="titleCard" aria-hidden="true"><div class="title-card-text">Thursday Fall League</div></div>
+<noscript><style>.title-card{display:none}</style></noscript>
 <script>
 (function(){
-  var KEY="upper-draft-league-arcade-intro-v1";
-  var overlay=document.getElementById("arcadeIntro");
-  if(!overlay)return;
-  var soundBtn=document.getElementById("arcadeSound");
-  var skipBtn=document.getElementById("arcadeSkip");
-  var confettiBox=document.getElementById("arcadeConfetti");
-  var live=document.getElementById("arcadeLive");
+  var card=document.getElementById("titleCard");
+  if(!card)return;
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var timers=[],finished=false,musicStarted=false,soundOn=false,shownAt=0;
-  var audio=null,master=null,leadBus=null,noiseBuffer=null;
-
-  function readSettingsCookie(){
-    var m=document.cookie.match(/(?:^|; )upperDraftLeagueSettings=([^;]*)/);
-    if(!m)return null;
-    try{return JSON.parse(decodeURIComponent(m[1]));}catch(e){return null;}
+  var done=false;
+  document.documentElement.classList.add("title-lock");
+  function dismiss(){
+    if(done)return;
+    done=true;
+    document.documentElement.classList.remove("title-lock");
+    if(reduced){card.hidden=true;return;}
+    card.classList.add("leaving");
+    setTimeout(function(){card.hidden=true;},220);
   }
-  function seen(){
-    var s=readSettingsCookie();
-    if(s&&s.consent)return !!s.arcadeSeen;
-    /* pre-permission legacy flag: honor it for display, write nothing new */
-    try{return window.localStorage.getItem(KEY)==="1";}catch(e){return false;}
-  }
-  function markSeen(){
-    window.__udlArcadeSeen=true;
-    var s=readSettingsCookie();
-    if(s&&s.consent&&!s.arcadeSeen){
-      s.arcadeSeen=true;
-      try{document.cookie="upperDraftLeagueSettings="+encodeURIComponent(JSON.stringify(s))+
-        "; max-age=15552000; path=/; SameSite=Lax";}catch(e){/* cookie blocked: session only */}
-    }
-  }
-  function later(fn,ms){timers.push(setTimeout(fn,ms));}
-  function clearTimers(){timers.forEach(clearTimeout);timers=[];}
-
-  function reset(){
-    overlay.classList.remove("playing","goal","leaving");
-    confettiBox.innerHTML="";
-    live.textContent="";
-    soundBtn.hidden=false;
-    finished=false;musicStarted=false;soundOn=false;
-  }
-  function show(){
-    clearTimers();
-    reset();
-    overlay.hidden=false;
-    document.documentElement.classList.add("arcade-lock");
-    shownAt=Date.now();
-    /* it is a video: it just plays, no press start */
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){overlay.classList.add("playing");});
-    });
-    tryAutoplaySound();
-    skipBtn.focus({preventScroll:true});
-    later(function(){if(soundOn&&audio)shotSound(audio.currentTime);},reduced?450:1475);
-    later(function(){
-      overlay.classList.add("goal");
-      live.textContent="Goal! Stinky Socks '93.";
-      if(soundOn&&audio)goalHorn(audio.currentTime);
-      confetti();
-    },reduced?700:1860);
-    later(finish,reduced?1700:2950);
-  }
-  function finish(){
-    if(finished||overlay.hidden)return;
-    finished=true;
-    clearTimers();
-    markSeen();
-    stopAudio();
-    /* one smooth push: intro slides up off screen, site slides up beneath it */
-    document.documentElement.classList.remove("arcade-lock");
-    document.documentElement.classList.remove("arcade-exit");
-    void document.documentElement.offsetWidth;
-    document.documentElement.classList.add("arcade-exit");
-    overlay.classList.add("leaving");
-    var main=document.querySelector("main");
-    if(main){main.setAttribute("tabindex","-1");main.focus({preventScroll:true});}
-    setTimeout(function(){
-      overlay.hidden=true;
-      document.documentElement.classList.remove("arcade-exit");
-      reset();
-    },reduced?300:760);
-  }
-
-  /* ---- fun '90s synth track (original tune, WebAudio) ---- */
-  function ensureAudio(){
-    if(audio)return true;
-    var AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return false;
-    audio=new AC();
-    master=audio.createGain();master.gain.value=0.9;master.connect(audio.destination);
-    leadBus=audio.createGain();leadBus.gain.value=1;leadBus.connect(master);
-    var delay=audio.createDelay(1);delay.delayTime.value=60/164;
-    var feedback=audio.createGain();feedback.gain.value=0.2;
-    var echoOut=audio.createGain();echoOut.gain.value=0.14;
-    leadBus.connect(delay);delay.connect(feedback);feedback.connect(delay);
-    delay.connect(echoOut);echoOut.connect(master);
-    noiseBuffer=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);
-    var data=noiseBuffer.getChannelData(0);
-    for(var i=0;i<data.length;i++)data[i]=Math.random()*2-1;
-    return true;
-  }
-  function startMusic(){
-    if(musicStarted||finished||!audio)return;
-    musicStarted=true;soundOn=true;
-    soundBtn.hidden=true;
-    music(audio.currentTime+0.03);
-    /* tapped after the shot? still give them the horn if the goal just happened */
-    var elapsed=Date.now()-shownAt;
-    if(!reduced&&elapsed>1860&&elapsed<2500)goalHorn(audio.currentTime+0.05);
-  }
-  function tryAutoplaySound(){
-    /* browsers usually block sound until a tap; the video plays either way */
-    if(!ensureAudio()){soundBtn.hidden=true;return;}
-    var p=audio.resume&&audio.resume();
-    if(p&&p.then){
-      p.then(function(){if(audio&&audio.state==="running")startMusic();}).catch(function(){});
-    }else if(audio.state==="running"){startMusic();}
-  }
-  function enableSound(){
-    if(finished||soundOn)return;
-    if(!ensureAudio()){soundBtn.hidden=true;return;}
-    var p=audio.resume&&audio.resume();
-    if(p&&p.then){p.then(startMusic).catch(startMusic);}
-    else startMusic();
-  }
-  function stopAudio(){
-    if(!audio||!master)return;
-    var ctx=audio,gain=master;
-    audio=null;master=null;leadBus=null;noiseBuffer=null;
-    try{
-      gain.gain.cancelScheduledValues(ctx.currentTime);
-      gain.gain.setValueAtTime(gain.gain.value,ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0,ctx.currentTime+0.35);
-    }catch(e){/* already silent */}
-    setTimeout(function(){if(ctx.close)ctx.close();},500);
-  }
-  function freq(midi){return 440*Math.pow(2,(midi-69)/12);}
-  function note(f,time,dur,type,vol,dest,slideTo){
-    var osc=audio.createOscillator(),g=audio.createGain();
-    osc.type=type;osc.frequency.setValueAtTime(f,time);
-    if(slideTo)osc.frequency.exponentialRampToValueAtTime(slideTo,time+dur);
-    g.gain.setValueAtTime(0,time);
-    g.gain.linearRampToValueAtTime(vol,time+0.012);
-    g.gain.setValueAtTime(vol,Math.max(time+0.012,time+dur-0.03));
-    g.gain.linearRampToValueAtTime(0,time+dur);
-    osc.connect(g);g.connect(dest||master);
-    osc.start(time);osc.stop(time+dur+0.05);
-  }
-  function noiseHit(time,dur,filterType,filterFreq,vol){
-    var src=audio.createBufferSource();src.buffer=noiseBuffer;src.loop=true;
-    var filter=audio.createBiquadFilter();filter.type=filterType;filter.frequency.value=filterFreq;
-    var g=audio.createGain();
-    g.gain.setValueAtTime(0,time);
-    g.gain.linearRampToValueAtTime(vol,time+0.02);
-    g.gain.linearRampToValueAtTime(0,time+dur);
-    src.connect(filter);filter.connect(g);g.connect(master);
-    src.start(time);src.stop(time+dur+0.05);
-  }
-  function brassStab(time,root){
-    var filter=audio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=2200;
-    var g=audio.createGain();
-    g.gain.setValueAtTime(0,time);
-    g.gain.linearRampToValueAtTime(0.055,time+0.02);
-    g.gain.linearRampToValueAtTime(0,time+0.22);
-    filter.connect(g);g.connect(master);
-    [0,4,7,12].forEach(function(iv){
-      var osc=audio.createOscillator();osc.type="sawtooth";
-      osc.frequency.value=freq(root+12+iv);
-      osc.detune.value=(iv-6)*2;
-      osc.connect(filter);osc.start(time);osc.stop(time+0.26);
-    });
-  }
-  function music(t0){
-    var step=60/164/2; /* eighth notes at 164 BPM: two bars, about 2.9s */
-    var lead=[69,72,76,81,79,76,72,74,
-              71,74,79,81,79,74,76,69];
-    var roots=[45,43]; /* Am G */
-    for(var i=0;i<16;i++){
-      var t=t0+i*step;
-      var root=roots[Math.floor(i/8)];
-      note(freq(lead[i]),t,step*0.94,"square",0.07,leadBus);
-      note(freq(root+(i%2?12:0)),t,step*0.92,"triangle",0.17,master); /* octave synth bass */
-      if(i%2===0)note(150,t,0.13,"sine",0.22,master,46); /* four on the floor */
-      if(i%8===2||i%8===6)noiseHit(t,0.1,"bandpass",1900,0.07); /* snare */
-      if(i%2===1)noiseHit(t,0.04,"highpass",7200,0.028); /* offbeat hat */
-      if(i%8===0||i%8===3||i%8===6)brassStab(t,root);
-    }
-  }
-  function shotSound(time){
-    noiseHit(time,0.07,"highpass",2500,0.15);
-    note(200,time,0.1,"sine",0.13,master,70);
-  }
-  function goalHorn(time){
-    var filter=audio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=1000;
-    var g=audio.createGain();
-    g.gain.setValueAtTime(0,time);
-    g.gain.linearRampToValueAtTime(0.15,time+0.04);
-    g.gain.setValueAtTime(0.15,time+0.6);
-    g.gain.linearRampToValueAtTime(0,time+0.9);
-    filter.connect(g);g.connect(master);
-    [220,261.63,329.63,440].forEach(function(f){
-      var osc=audio.createOscillator();osc.type="sawtooth";osc.frequency.value=f;
-      osc.connect(filter);osc.start(time);osc.stop(time+0.95);
-    });
-    noiseHit(time,1.0,"bandpass",900,0.045); /* crowd roar */
-  }
-  function confetti(){
-    if(reduced||!confettiBox.animate)return;
-    var colors=["#ffd60a","#c8102e","#4cc9f0","#ffffff","#3ecf8e","#e8a81c"];
-    for(var i=0;i<38;i++){
-      var piece=document.createElement("i");
-      piece.style.left=(78+Math.random()*18)+"%";
-      piece.style.top=(42+Math.random()*16)+"%";
-      piece.style.background=colors[i%colors.length];
-      confettiBox.appendChild(piece);
-      var dx=(Math.random()-0.5)*380;
-      var up=-(60+Math.random()*100);
-      var down=180+Math.random()*300;
-      piece.animate([
-        {transform:"translate(0,0) rotate(0deg)",opacity:1},
-        {transform:"translate("+(dx*0.6)+"px,"+up+"px) rotate("+(180+Math.random()*240)+"deg)",opacity:1,offset:0.35},
-        {transform:"translate("+dx+"px,"+down+"px) rotate("+(420+Math.random()*420)+"deg)",opacity:0}
-      ],{duration:1000+Math.random()*600,easing:"cubic-bezier(.17,.67,.35,1)",fill:"forwards"});
-    }
-  }
-
-  /* tapping anywhere turns the music on; it never skips the video */
-  overlay.addEventListener("click",function(e){
-    if(e.target===skipBtn)return;
-    enableSound();
-  });
-  soundBtn.addEventListener("click",function(e){
-    e.stopPropagation();
-    enableSound();
-  });
-  skipBtn.addEventListener("click",function(e){
-    e.stopPropagation();
-    finish();
-  });
+  card.addEventListener("pointerdown",dismiss);
   document.addEventListener("keydown",function(e){
-    if(overlay.hidden||finished)return;
-    if(e.key==="Escape"){finish();return;}
-    if(e.key==="Tab"){
-      var focusables=soundBtn.hidden?[skipBtn]:[soundBtn,skipBtn];
-      var idx=focusables.indexOf(document.activeElement);
-      e.preventDefault();
-      var next=e.shiftKey?(idx<=0?focusables.length-1:idx-1):(idx===focusables.length-1?0:idx+1);
-      focusables[next].focus({preventScroll:true});
-    }
+    if(e.key==="Escape")dismiss();
   });
-  document.addEventListener("click",function(e){
-    if(e.target&&e.target.id==="replayIntro")show();
-  });
-
-  if(seen()){overlay.hidden=true;}
-  else{show();}
+  setTimeout(dismiss,1500);
 })();
 </script>
 <nav class="topbar" aria-label="Quick links"><div class="topbar-inner">
@@ -1102,10 +592,10 @@ td:nth-child(2){overflow-wrap:break-word}
 
   <section id="probabilities" data-page="probabilities" data-prob aria-label="Win probabilities">
   <h2>Win Probabilities — a Moneyball-style forecast</h2>
-  <p class="forecast-intro">Moneyball-style probabilities from each roster's past four seasons of player history (Summer 2025–Summer 2026), blended half-and-half with this season's form. Teams re-draft every season, so the history follows the players, not the team names. For fun, not betting advice.</p>
+  <p class="forecast-intro">Moneyball-style probabilities from each roster's past four seasons of player history (Summer 2025–Summer 2026), blended half-and-half with this season's form, with each confirmed captain's past record nudging their team's rating. Teams re-draft every season, so the history follows the players, not the team names. For fun, not betting advice.</p>
 
   <h3>Team ratings</h3>
-  <p class="note">History is the roster's past four seasons, current is this season so far, and blended is the rating the probabilities use (the Kings' blended rating includes captain Matthew Cartmell's record). Higher attack is better; lower defense is better.</p>
+  <p class="note">History is the roster's past four seasons, current is this season so far, and blended is the rating the probabilities use, including each confirmed captain's record (see Captain history below). Higher attack is better; lower defense is better.</p>
   <div class="card"><table id="ratings" aria-label="Team attack and defense ratings"></table></div>
 
   <div class="kings-run">
@@ -1127,10 +617,10 @@ td:nth-child(2){overflow-wrap:break-word}
   <h3>Expected final standings</h3>
   <p class="note">Current points plus expected points from the last 4 games.</p>
   <div class="card"><table id="expectedStandings" aria-label="Expected final standings"></table></div>
-  <p class="source">Big Knobs and Boxed Wine Bandits are effectively tied near the bottom (6.7 vs 6.6 expected points).</p>
+  <p class="source">Big Knobs are the big movers: captain Zach Donahue's 31-8-2 history is the league's best, even though Big Knobs are still winless this season.</p>
 
   <h3>Captain history</h3>
-  <p class="note">Each captain's record over the past four seasons, from the draft boards. Matthew Cartmell captains the Kings of the Hill this season, so his record is already in their rating. The other nine captains plug in the same way as they're confirmed.</p>
+  <p class="note">Same ten captains as Summer 2026. Each captain's record over the past four seasons, from the draft boards, with this season's team underneath. Eight are matched to their teams by roster, and their records are in those teams' ratings. John Chorzepa and Nicholas Pontacoloni both play for Pepperoni Nipples, and no Summer captain is on Royz II Men's roster, so which of the two captains which team is still to confirm; neither record is applied yet, and both sit near 50%, so the ratings barely move either way.</p>
   <div class="card"><table id="captains" aria-label="Captain history, past four seasons"></table></div>
   <p class="limits">The model can't see who shows up on game night, injuries, or a goalie's hot night. In a one-game sample, anything happens.</p>
   </section>
@@ -1239,7 +729,7 @@ td:nth-child(2){overflow-wrap:break-word}
     Regular season runs through Thu, Jan 21, 2027. Playoff slots are booked Jan 28–Feb 18, teams to be decided.<br>
     Team and player stats through Dec 10, 2026, from the <a href="https://sommerville-draft.kreezee-sports.com/">StinkySocks league site</a>.
     <div class="cal-line" id="add-to-calendar"><strong>Add to calendar:</strong><button class="cal-link" id="downloadKings" type="button">All remaining Kings games (.ics)</button><span aria-hidden="true">·</span><a class="cal-link" id="googleNext" href="#" target="_blank" rel="noopener">Next game on Google Calendar</a><span class="cal-hint">(.ics works with Apple &amp; Outlook and imports into Google; games are one hour, Eastern)</span></div>
-    <div><button class="cal-link" id="replayIntro" type="button">Replay the '93 intro video</button> · <button class="cal-link" id="cookieSettingsBtn" type="button">Cookie settings</button></div>
+    <div><button class="cal-link" id="cookieSettingsBtn" type="button">Cookie settings</button></div>
   </footer>
 </main>
 
@@ -1483,22 +973,38 @@ document.getElementById("leagueGames").innerHTML=GAMES.map(function(g){
    blended half-and-half with current-season form (attack/defense shrunk
    halfway toward the 3.44 league average). Poisson scorelines, tie rate
    calibrated to the league's 20%. Captain layer: a confirmed captain's
-   recency-weighted points %, shrunk toward 50%, scales his team's blended
-   attack up and defense down by 1 + 0.5*(pct - 0.5). Matthew Cartmell
-   (Kings of the Hill, 54% shrunk) is confirmed and included; the other
-   nine captains plug in the same way once confirmed. */
-const CURRENT_CAPTAINS={"Kings of the Hill":"Cartmell"}; /* confirmed so far; other nine to be added */
+   past-four-seasons points %, shrunk halfway toward 50% and rounded,
+   scales their team's blended attack up and defense down by
+   1 + 0.5*(pct - 0.5). This season's captains are the same ten as
+   Summer 2026. Eight are matched to a team by roster presence and
+   included below (Cartmell/Kings 54% shrunk, Fuksenko/PROOOST 53%,
+   Bloom/Bloomer 50%, Baker/Wild Kitties 46%, Donahue/Big Knobs 64%,
+   Busby/Sam's 51%, Barden/Boxed Wine 52%, Franzese/Trip'n Balls 45%).
+   Chorzepa and Pontacoloni both play for Pepperoni Nipples and no
+   Summer captain is on Royz II Men's roster, so that pair is not
+   assigned or applied until confirmed; both are near 50% shrunk, so
+   the effect either way is under half a percent. */
+const CURRENT_CAPTAINS={
+  "Kings of the Hill":"Matthew Cartmell",
+  "PROOOST ZU RODDY":"Yuriy Fuksenko",
+  "Bloomer Sooner":"Michael Bloom",
+  "Wild Kitties":"Kyle Baker",
+  "Big Knobs":"Zach Donahue",
+  "Sam's Jabrownies":"Brian Busby",
+  "Boxed Wine Bandits":"Emily Barden",
+  "Trip'n Balls":"Trip Franzese"
+};
 const RATINGS=[
-  ["PROOOST ZU RODDY", 3.12, 4.53, 3.83, 3.51, 2.84, 3.18],
+  ["PROOOST ZU RODDY", 3.12, 4.53, 3.88, 3.51, 2.84, 3.13],
   ["Kings of the Hill", 3.46, 3.34, 3.47, 3.4, 3.41, 3.34],
   ["Pepperoni Nipples", 3.88, 4.03, 3.96, 3.46, 3.28, 3.37],
-  ["Sam's Jabrownies", 3.07, 3.66, 3.36, 3.4, 3.16, 3.28],
-  ["Wild Kitties", 3.53, 3.16, 3.34, 2.8, 2.91, 2.85],
+  ["Sam's Jabrownies", 3.07, 3.66, 3.38, 3.4, 3.16, 3.26],
+  ["Wild Kitties", 3.53, 3.16, 3.28, 2.8, 2.91, 2.91],
   ["Royz II Men", 3.27, 3.84, 3.56, 3.96, 3.66, 3.81],
   ["Bloomer Sooner", 3.03, 2.91, 2.97, 3.02, 2.97, 2.99],
-  ["Boxed Wine Bandits", 3.6, 3.09, 3.35, 3.74, 4.09, 3.92],
-  ["Big Knobs", 3.63, 2.78, 3.21, 3.48, 3.53, 3.5],
-  ["Trip'n Balls", 3.79, 3.03, 3.41, 3.55, 4.53, 4.04]
+  ["Boxed Wine Bandits", 3.6, 3.09, 3.38, 3.74, 4.09, 3.88],
+  ["Big Knobs", 3.63, 2.78, 3.43, 3.48, 3.53, 3.26],
+  ["Trip'n Balls", 3.79, 3.03, 3.32, 3.55, 4.53, 4.14]
 ];
 var ratingsHtml="<tr><th>#</th><th>Team</th><th>Hist. attack</th>"+
   '<th class="hideS">Current attack</th><th>Blended attack</th><th>Hist. defense</th>'+
@@ -1512,10 +1018,10 @@ document.getElementById("ratings").innerHTML=ratingsHtml;
 
 /* away win% / tie% / home win%, with expected goals (away–home) */
 const PREDICTIONS=[
-  {"date": "Thu, Dec 17", "games": [["Bloomer Sooner", 47, 21, "Trip'n Balls", 32, "3.5\u20133.0"], ["Kings of the Hill", 50, 19, "Boxed Wine Bandits", 31, "4.0\u20133.2"], ["Royz II Men", 29, 20, "Wild Kitties", 51, "3.0\u20133.7"], ["Sam's Jabrownies", 34, 19, "Pepperoni Nipples", 47, "3.3\u20133.8"], ["PROOOST ZU RODDY", 53, 19, "Big Knobs", 28, "3.9\u20133.0"]]},
-  {"date": "Thu, Jan 7", "games": [["Big Knobs", 44, 20, "Trip'n Balls", 36, "3.8\u20133.5"], ["PROOOST ZU RODDY", 48, 21, "Bloomer Sooner", 31, "3.3\u20132.7"], ["Kings of the Hill", 40, 21, "Sam's Jabrownies", 39, "3.3\u20133.3"], ["Boxed Wine Bandits", 36, 19, "Royz II Men", 45, "3.7\u20134.1"], ["Pepperoni Nipples", 40, 21, "Wild Kitties", 39, "3.3\u20133.3"]]},
-  {"date": "Thu, Jan 14", "games": [["Wild Kitties", 38, 21, "PROOOST ZU RODDY", 41, "3.1\u20133.2"], ["Boxed Wine Bandits", 31, 20, "Sam's Jabrownies", 49, "3.2\u20133.8"], ["Big Knobs", 35, 22, "Bloomer Sooner", 43, "2.8\u20133.0"], ["Pepperoni Nipples", 46, 20, "Kings of the Hill", 34, "3.8\u20133.4"], ["Royz II Men", 46, 19, "Trip'n Balls", 35, "4.2\u20133.8"]]},
-  {"date": "Thu, Jan 21", "games": [["Kings of the Hill", 46, 19, "Royz II Men", 35, "3.8\u20133.4"], ["Bloomer Sooner", 43, 22, "Big Knobs", 35, "3.0\u20132.8"], ["Boxed Wine Bandits", 41, 19, "Trip'n Balls", 40, "3.9\u20133.9"], ["PROOOST ZU RODDY", 42, 19, "Pepperoni Nipples", 39, "3.8\u20133.7"], ["Wild Kitties", 45, 22, "Sam's Jabrownies", 33, "3.2\u20132.8"]]}
+  {"date": "Thu, Dec 17", "games": [["Bloomer Sooner", 50, 20, "Trip'n Balls", 30, "3.6\u20132.9"], ["Kings of the Hill", 49, 19, "Boxed Wine Bandits", 32, "3.9\u20133.3"], ["Royz II Men", 31, 20, "Wild Kitties", 49, "3.0\u20133.6"], ["Sam's Jabrownies", 34, 20, "Pepperoni Nipples", 46, "3.3\u20133.8"], ["PROOOST ZU RODDY", 48, 20, "Big Knobs", 32, "3.7\u20133.1"]]},
+  {"date": "Thu, Jan 7", "games": [["Big Knobs", 54, 18, "Trip'n Balls", 28, "4.1\u20133.2"], ["PROOOST ZU RODDY", 50, 21, "Bloomer Sooner", 29, "3.4\u20132.7"], ["Kings of the Hill", 40, 21, "Sam's Jabrownies", 39, "3.3\u20133.3"], ["Boxed Wine Bandits", 37, 19, "Royz II Men", 44, "3.7\u20134.0"], ["Pepperoni Nipples", 41, 21, "Wild Kitties", 38, "3.3\u20133.2"]]},
+  {"date": "Thu, Jan 14", "games": [["Wild Kitties", 35, 21, "PROOOST ZU RODDY", 44, "3.0\u20133.3"], ["Boxed Wine Bandits", 32, 19, "Sam's Jabrownies", 49, "3.2\u20133.8"], ["Big Knobs", 42, 22, "Bloomer Sooner", 36, "3.0\u20132.8"], ["Pepperoni Nipples", 46, 20, "Kings of the Hill", 34, "3.8\u20133.4"], ["Royz II Men", 49, 18, "Trip'n Balls", 33, "4.3\u20133.7"]]},
+  {"date": "Thu, Jan 21", "games": [["Kings of the Hill", 46, 19, "Royz II Men", 35, "3.8\u20133.4"], ["Bloomer Sooner", 36, 22, "Big Knobs", 42, "2.8\u20133.0"], ["Boxed Wine Bandits", 45, 19, "Trip'n Balls", 36, "4.1\u20133.7"], ["PROOOST ZU RODDY", 43, 19, "Pepperoni Nipples", 38, "3.8\u20133.6"], ["Wild Kitties", 43, 22, "Sam's Jabrownies", 35, "3.1\u20132.9"]]}
 ];
 document.getElementById("predictions").innerHTML=PREDICTIONS.map(function(day){
   return '<div class="pred-day"><div class="pred-date">'+day.date+"</div>"+day.games.map(function(g){
@@ -1538,26 +1044,27 @@ const EXPECTED=[
   ["PROOOST ZU RODDY", 15, 4.5, 19.5],
   ["Kings of the Hill", 11, 4.2, 15.2],
   ["Pepperoni Nipples", 10, 4.2, 14.2],
-  ["Sam's Jabrownies", 10, 3.9, 13.9],
-  ["Wild Kitties", 9, 4.3, 13.3],
+  ["Sam's Jabrownies", 10, 4.0, 14.0],
+  ["Wild Kitties", 9, 4.1, 13.1],
   ["Royz II Men", 9, 3.9, 12.9],
-  ["Bloomer Sooner", 8, 4.1, 12.1],
-  ["Big Knobs", 3, 3.7, 6.7],
-  ["Boxed Wine Bandits", 3, 3.6, 6.6],
-  ["Trip'n Balls", 2, 3.6, 5.6]
+  ["Bloomer Sooner", 8, 3.9, 11.9],
+  ["Big Knobs", 3, 4.2, 7.2],
+  ["Boxed Wine Bandits", 3, 3.7, 6.7],
+  ["Trip'n Balls", 2, 3.3, 5.3]
 ];
 var expectedHtml="<tr><th>#</th><th>Team</th><th>Current pts</th><th>Expected pts</th><th>Expected final</th></tr>";
 EXPECTED.forEach(function(r,i){
   expectedHtml+='<tr'+(r[0]===KINGS?' class="kings"':'')+'><td>'+(i+1)+"</td><td>"+r[0]+
     "</td><td>"+r[1]+"</td><td>+"+r[2].toFixed(1)+'</td><td class="pts">'+r[3].toFixed(1)+
-    '<div class="exp-bar" aria-hidden="true"><i style="width:'+Math.round(r[3]/19.5*100)+'%"></i></div></td></tr>';});
+    '<div class="exp-bar" aria-hidden="true"><i style="width:'+Math.round(r[3]/EXPECTED[0][3]*100)+'%"></i></div></td></tr>';});
 document.getElementById("expectedStandings").innerHTML=expectedHtml;
 
 /* captain records, past four seasons (draft boards matched to league standings) */
-const CAPTAIN_HISTORY=[["Donahue", 3, "31-8-2", 64, 78], ["Cartmell", 4, "31-21-6", 68, 59], ["Fuksenko", 4, "26-21-8", 61, 54], ["Barden", 2, "13-11-4", 30, 54], ["Chorzepa", 3, "19-18-5", 43, 51], ["Busby", 3, "19-18-5", 43, 51], ["Bloom", 4, "27-26-3", 57, 51], ["Pontacoloni", 3, "18-18-8", 44, 50], ["Baker", 4, "19-27-10", 48, 43], ["Franzese", 3, "14-22-5", 33, 40], ["Maguire", 1, "5-9-1", 11, 37], ["Ian/Roddy", 2, "8-17-4", 20, 34], ["Moose", 1, "4-9-2", 10, 33], ["Scanlon", 1, "3-11-1", 7, 23]];
+/* [captain, seasons, W-L-T, pts, pts %, this season's team] */
+const CAPTAIN_HISTORY=[["Donahue", 3, "31-8-2", 64, 78, "Big Knobs"], ["Cartmell", 4, "31-21-6", 68, 59, "Kings of the Hill"], ["Fuksenko", 4, "26-21-8", 61, 54, "PROOOST ZU RODDY"], ["Barden", 2, "13-11-4", 30, 54, "Boxed Wine Bandits"], ["Chorzepa", 3, "19-18-5", 43, 51, "Pepperoni Nipples / Royz II Men — to confirm"], ["Busby", 3, "19-18-5", 43, 51, "Sam's Jabrownies"], ["Bloom", 4, "27-26-3", 57, 51, "Bloomer Sooner"], ["Pontacoloni", 3, "18-18-8", 44, 50, "Pepperoni Nipples / Royz II Men — to confirm"], ["Baker", 4, "19-27-10", 48, 43, "Wild Kitties"], ["Franzese", 3, "14-22-5", 33, 40, "Trip'n Balls"], ["Maguire", 1, "5-9-1", 11, 37, ""], ["Ian/Roddy", 2, "8-17-4", 20, 34, ""], ["Moose", 1, "4-9-2", 10, 33, ""], ["Scanlon", 1, "3-11-1", 7, 23, ""]];
 var captainsHtml="<tr><th>#</th><th>Captain</th><th>Seasons</th><th>W-L-T</th><th>Pts</th><th>Pts %</th></tr>";
 CAPTAIN_HISTORY.forEach(function(c,i){
-  captainsHtml+="<tr><td>"+(i+1)+"</td><td>"+c[0]+"</td><td>"+c[1]+"</td><td>"+c[2]+
+  captainsHtml+="<tr><td>"+(i+1)+"</td><td>"+c[0]+(c[5]?'<span class="pteam">'+c[5]+"</span>":"")+"</td><td>"+c[1]+"</td><td>"+c[2]+
     "</td><td>"+c[3]+'</td><td class="pts">'+c[4]+"%</td></tr>";});
 document.getElementById("captains").innerHTML=captainsHtml;
 
@@ -1609,14 +1116,9 @@ function legacyFavorites(){
   }catch(e){/* storage unavailable */}
   return [];
 }
-function legacyArcadeSeen(){
-  try{return window.localStorage.getItem("upper-draft-league-arcade-intro-v1")==="1";}
-  catch(e){return false;}
-}
 function clearLegacyStorage(){
   try{
     window.localStorage.removeItem("upper-draft-league-favorites-v2");
-    window.localStorage.removeItem("upper-draft-league-arcade-intro-v1");
   }catch(e){/* nothing to clear */}
 }
 var savedSettings=readSettingsCookie();
@@ -1625,18 +1127,15 @@ var statsOn=!(consentGranted&&savedSettings.statsOn===false);
 var tvSelected=(consentGranted&&validTeamNames([savedSettings.selected]).length)
   ?savedSettings.selected:null;
 var tvFavorites=consentGranted?validTeamNames(savedSettings.favorites):legacyFavorites();
-var arcadeSeenSaved=!!(consentGranted&&savedSettings.arcadeSeen);
 if(consentGranted){
   /* fold in anything saved before the permission prompt existed, then clear it */
   legacyFavorites().forEach(function(n){
     if(tvFavorites.indexOf(n)===-1)tvFavorites.push(n);});
-  arcadeSeenSaved=arcadeSeenSaved||legacyArcadeSeen()||!!window.__udlArcadeSeen;
   clearLegacyStorage();
 }
 function saveSettings(){
   if(!consentGranted)return; /* no permission, no storage */
-  var payload={consent:true,favorites:tvFavorites,selected:tvSelected,statsOn:statsOn,
-    arcadeSeen:arcadeSeenSaved||!!window.__udlArcadeSeen};
+  var payload={consent:true,favorites:tvFavorites,selected:tvSelected,statsOn:statsOn};
   try{document.cookie=SETTINGS_COOKIE+"="+encodeURIComponent(JSON.stringify(payload))+
     "; max-age=15552000; path=/; SameSite=Lax";}
   catch(e){/* cookie blocked: settings stay for this visit only */}
@@ -1769,7 +1268,8 @@ function tvRenderView(){
 
     '<div class="tv-run" data-prob><h3>'+name+": win probabilities</h3>"+
     (CURRENT_CAPTAINS[name]?'<p class="run-total">Captain: <strong>'+CURRENT_CAPTAINS[name]+
-      "</strong> — his past four seasons are in this rating.</p>":"")+
+      "</strong> — their past four seasons are in this rating.</p>":
+      '<p class="run-total">Captain: <strong>John Chorzepa or Nicholas Pontacoloni</strong> — both play for Pepperoni Nipples, so which of them captains Pepperoni Nipples and which captains Royz II Men is still to confirm. Neither record is in this rating yet.</p>')+
     '<p class="run-total"><strong>'+exp[2].toFixed(1)+" expected points</strong> from the last 4 games · "+
       "predicted final standing <strong>#"+(expIndex+1)+"</strong> with <strong>"+exp[3].toFixed(1)+
       " expected points</strong> ("+exp[1]+" now + "+exp[2].toFixed(1)+"). Blended attack "+
@@ -2009,7 +1509,6 @@ document.getElementById("cookieYes").addEventListener("click",function(){
     consentGranted=true;
     legacyFavorites().forEach(function(n){
       if(tvFavorites.indexOf(n)===-1)tvFavorites.push(n);});
-    arcadeSeenSaved=arcadeSeenSaved||legacyArcadeSeen()||!!window.__udlArcadeSeen;
     clearLegacyStorage();
     saveSettings();
     tvRenderPicker();
