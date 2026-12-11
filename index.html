@@ -466,7 +466,24 @@ td:nth-child(2){overflow-wrap:break-word}
   line-height:1.02;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .tv-hero .line{color:rgba(255,255,255,.92);font-weight:700;margin-top:7px;line-height:1.5;
   text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* tappable team names: logo + name link into that team's page */
+.team-link{color:inherit;text-decoration:none;border-radius:8px}
+.team-link .tl-name{text-decoration:underline;text-decoration-color:var(--gold);
+  text-decoration-thickness:2px;text-underline-offset:3px}
+.team-link:hover .tl-name,.team-link:focus-visible .tl-name{text-decoration-thickness:3px}
+.team-link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a.team-cell{min-height:44px;padding:4px 6px 4px 0}
+.pred-team.team-link{min-height:44px;padding:4px 2px}
+.game .opp{flex-direction:column;align-items:flex-start;gap:2px}
+.game .opp small{margin-left:39px}
+.game .opp-col small{margin-left:0}
+.opp-link{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:2px 4px 2px 0}
+.matchup .team-link{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:2px 2px}
+.pred-team.home>span{text-align:right}
+.back-row{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center}
 @media(max-width:639px){
+  .game .opp small{margin-left:34px}
+  .game .opp-col small{margin-left:0}
   .team-logo{width:25px;height:25px;border-radius:6px}
   .team-cell{gap:7px}
   .pred-team{gap:7px}
@@ -478,16 +495,16 @@ td:nth-child(2){overflow-wrap:break-word}
   .tv-hero .line{font-size:.88rem}
   .myteam-name .team-logo{width:40px;height:40px}
   /* one-line swipeable tab bar: grab and slide, next tab peeks in at the edge */
-  .topbar-inner{grid-template-columns:minmax(0,1fr) auto}
+  .topbar-inner{grid-template-columns:minmax(0,1fr) auto;padding:8px 10px;gap:6px}
   .jump-links{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;min-width:0;
-    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-    padding-right:26px;cursor:grab;
-    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
-    mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+    max-width:264px;scroll-snap-type:x proximity;scroll-padding:0 38px 0 2px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    padding:2px 28px 2px 2px;cursor:grab}
   .jump-links::-webkit-scrollbar{display:none}
   .jump-links.dragging{cursor:grabbing;scroll-snap-type:none}
-  .jump-links a{flex:none;scroll-snap-align:start;font-size:.86rem;padding:8px 11px;white-space:nowrap}
-  .stats-toggle{padding:5px 9px;gap:6px}
+  .jump-links a{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;
+    min-height:40px;font-size:.84rem;padding:8px;white-space:nowrap}
+  .stats-toggle{padding:5px 8px;gap:5px}
   .stats-state{display:none}
 }
 @media(min-width:640px) and (max-width:1023px){
@@ -577,7 +594,7 @@ td:nth-child(2){overflow-wrap:break-word}
 
   <section data-page="standings" aria-label="League standings">
   <h2 id="standingsSection">League standings</h2>
-  <p class="note">All 10 Upper teams through Dec 10. Form shows each team's last five results, oldest to newest.</p>
+  <p class="note">All 10 Upper teams through Dec 10. Form shows each team's last five results, oldest to newest. Tap a team name to open its page.</p>
   <div class="card"><table id="standings" aria-label="League standings"></table></div>
   </section>
 
@@ -898,8 +915,8 @@ if(nextKings)document.getElementById("googleNext").href=googleCalUrl(nextKings);
 var html="<tr><th>#</th><th>Team</th><th>GP</th><th>W</th><th>L</th><th>T</th>"+
   '<th class="hideS">GF</th><th class="hideS">GA</th><th>Diff</th><th>Pts</th><th class="hideS">Form</th></tr>';
 TEAMS.forEach(function(t,i){
-  html+='<tr'+(t.name===KINGS?' class="kings"':'')+'><td>'+(i+1)+'</td><td><span class="team-cell">'+
-  logoImg(t.name)+"<span>"+t.name+"</span></span></td><td>"+t.gp+
+  html+='<tr'+(t.name===KINGS?' class="kings"':'')+'><td>'+(i+1)+'</td><td><a class="team-cell team-link" href="#/team/'+slug(t.name)+'" aria-label="'+t.name+' team page">'+
+  logoImg(t.name)+'<span class="tl-name">'+t.name+"</span></a></td><td>"+t.gp+
   '</td><td>'+t.w+'</td><td>'+t.l+'</td><td>'+t.t+'</td><td class="hideS">'+t.gf+'</td><td class="hideS">'+t.ga+
   '</td><td>'+(t.diff>0?"+"+t.diff:t.diff)+'</td><td class="pts">'+t.pts+'</td><td class="hideS"><span class="form">'+form(t.name)+"</span></td></tr>";});
 document.getElementById("standings").innerHTML=html;
@@ -926,8 +943,8 @@ function teamRows(team){
     var score=g.hs===null?fmtTime(g.t):(home?g.hs+"–"+g.as:g.as+"–"+g.hs);
     var denied=team===KINGS&&g.d==="2026-11-05"&&g.hs===8&&g.as===0;
     return '<div class="game'+(g.hs===null?" upcoming":"")+(denied?" denied":"")+'"><div class="date">'+fmtDate(g.d)+
-      "<small>"+fmtTime(g.t)+'</small></div><div class="opp">'+logoImg(opp)+"<span>"+(home?"vs ":"at ")+opp+
-      "<small>"+g.rink+"</small></span></div>"+'<div class="score"><span class="score-num">'+score+"</span>"+
+      "<small>"+fmtTime(g.t)+'</small></div><div class="opp"><a class="team-link opp-link" href="#/team/'+slug(opp)+'" aria-label="'+opp+' team page">'+logoImg(opp)+"<span>"+(home?"vs ":"at ")+'<span class="tl-name">'+opp+"</span></span></a>"+
+      "<small>"+g.rink+"</small></div>"+'<div class="score"><span class="score-num">'+score+"</span>"+
       (r?'<span class="badge '+r+'">'+r+"</span>":"")+"</div>"+(denied?DENIER:"")+"</div>";}).join("");}
 document.getElementById("kingsGames").innerHTML=teamRows(KINGS);
 
@@ -950,8 +967,8 @@ TEAMS.forEach(function(t){
 function selectTeam(name){
   var t=TEAMS.filter(function(x){return x.name===name;})[0];
   var rank=TEAMS.indexOf(t)+1;
-  document.getElementById("teamName").innerHTML='<span class="team-cell">'+logoImg(name)+
-    "<span>"+name+"</span></span>";
+  document.getElementById("teamName").innerHTML='<a class="team-cell team-link" href="#/team/'+slug(name)+'" aria-label="'+name+' team page">'+logoImg(name)+
+    '<span class="tl-name">'+name+"</span></a>";
   document.getElementById("teamLine").textContent="#"+rank+" · "+t.w+"-"+t.l+"-"+t.t+" · "+t.pts+
     " pts · "+t.gf+" GF, "+t.ga+" GA ("+(t.diff>0?"+"+t.diff:t.diff)+")";
   document.getElementById("teamGames").innerHTML=teamRows(name);
@@ -963,7 +980,7 @@ selectTeam(KINGS);
 document.getElementById("leagueGames").innerHTML=GAMES.map(function(g){
   return '<div class="game'+(g.hs===null?" upcoming":"")+'"><div class="date">'+fmtDate(g.d)+
     "<small>"+fmtTime(g.t)+'</small></div><div class="opp opp-col"><span class="matchup">'+
-    logoImg(g.h)+"<span>"+g.h+'</span><span class="vs">vs</span>'+logoImg(g.a)+"<span>"+g.a+"</span></span>"+
+    '<a class="team-link" href="#/team/'+slug(g.h)+'" aria-label="'+g.h+' team page">'+logoImg(g.h)+'<span class="tl-name">'+g.h+'</span></a><span class="vs">vs</span><a class="team-link" href="#/team/'+slug(g.a)+'" aria-label="'+g.a+' team page">'+logoImg(g.a)+'<span class="tl-name">'+g.a+"</span></a></span>"+
     "<small>"+g.rink+'</small></div><div class="score">'+
     (g.hs===null?"—":g.hs+"–"+g.as)+"</div></div>";}).join("");
 
@@ -1010,7 +1027,7 @@ var ratingsHtml="<tr><th>#</th><th>Team</th><th>Hist. attack</th>"+
   '<th class="hideS">Current attack</th><th>Blended attack</th><th>Hist. defense</th>'+
   '<th class="hideS">Current defense</th><th>Blended defense</th></tr>';
 RATINGS.forEach(function(r,i){
-  ratingsHtml+='<tr'+(r[0]===KINGS?' class="kings"':'')+'><td>'+(i+1)+"</td><td>"+r[0]+
+  ratingsHtml+='<tr'+(r[0]===KINGS?' class="kings"':'')+'><td>'+(i+1)+'</td><td><a class="team-link" href="#/team/'+slug(r[0])+'" aria-label="'+r[0]+' team page"><span class="tl-name">'+r[0]+"</span></a>"+
     "</td><td>"+r[1].toFixed(2)+'</td><td class="hideS">'+r[2].toFixed(2)+
     '</td><td class="pts">'+r[3].toFixed(2)+"</td><td>"+r[4].toFixed(2)+
     '</td><td class="hideS">'+r[5].toFixed(2)+'</td><td class="pts">'+r[6].toFixed(2)+"</td></tr>";});
@@ -1028,9 +1045,9 @@ document.getElementById("predictions").innerHTML=PREDICTIONS.map(function(day){
     var kingsGame=g[0]===KINGS||g[3]===KINGS;
     return '<div class="pred-game'+(kingsGame?" kings-game":"")+'">'+
       '<div class="pred-teams">'+
-      '<span class="pred-team'+(g[0]===KINGS?" kings-name":"")+'">'+logoImg(g[0])+"<span>"+g[0]+"<small>Away</small></span></span>"+
+      '<a class="pred-team team-link'+(g[0]===KINGS?" kings-name":"")+'" href="#/team/'+slug(g[0])+'" aria-label="'+g[0]+' team page">'+logoImg(g[0])+'<span><span class="tl-name">'+g[0]+"</span><small>Away</small></span></a>"+
       '<span class="pred-xg">expected goals '+g[5]+"</span>"+
-      '<span class="pred-team home'+(g[3]===KINGS?" kings-name":"")+'">'+logoImg(g[3])+"<span>"+g[3]+"<small>Home</small></span></span>"+
+      '<a class="pred-team home team-link'+(g[3]===KINGS?" kings-name":"")+'" href="#/team/'+slug(g[3])+'" aria-label="'+g[3]+' team page">'+logoImg(g[3])+'<span><span class="tl-name">'+g[3]+"</span><small>Home</small></span></a>"+
       "</div>"+
       '<div class="pred-bar" role="img" aria-label="'+g[0]+" win probability "+g[1]+
         " percent, tie "+g[2]+" percent, "+g[3]+" win probability "+g[4]+' percent">'+
@@ -1054,7 +1071,7 @@ const EXPECTED=[
 ];
 var expectedHtml="<tr><th>#</th><th>Team</th><th>Current pts</th><th>Expected pts</th><th>Expected final</th></tr>";
 EXPECTED.forEach(function(r,i){
-  expectedHtml+='<tr'+(r[0]===KINGS?' class="kings"':'')+'><td>'+(i+1)+"</td><td>"+r[0]+
+  expectedHtml+='<tr'+(r[0]===KINGS?' class="kings"':'')+'><td>'+(i+1)+'</td><td><a class="team-link" href="#/team/'+slug(r[0])+'" aria-label="'+r[0]+' team page"><span class="tl-name">'+r[0]+"</span></a>"+
     "</td><td>"+r[1]+"</td><td>+"+r[2].toFixed(1)+'</td><td class="pts">'+r[3].toFixed(1)+
     '<div class="exp-bar" aria-hidden="true"><i style="width:'+Math.round(r[3]/EXPECTED[0][3]*100)+'%"></i></div></td></tr>';});
 document.getElementById("expectedStandings").innerHTML=expectedHtml;
@@ -1192,6 +1209,8 @@ function tvChart(name){
 function tvRenderView(){
   if(!tvSelected){
     document.getElementById("tvView").innerHTML=
+      '<div class="back-row"><a class="back-link" href="#/standings">← Back to Standings</a>'+
+      '<a class="back-link" href="#/teams">All teams</a></div>'+
       '<div class="card tv-empty"><div class="name">Pick your team</div>'+
       "<p>Choose a team on the Teams page to see its season stats, schedule, full roster, and win probabilities. "+
       "Star the teams you care about and they'll pin to the top.</p></div>";
@@ -1217,9 +1236,9 @@ function tvRenderView(){
     day.games.forEach(function(g){
       if(g[0]!==name&&g[3]!==name)return;
       predHtml+='<div class="pred-game"><div class="pred-teams">'+
-        '<span class="pred-team">'+logoImg(g[0])+"<span>"+g[0]+"<small>Away · "+day.date+"</small></span></span>"+
+        '<a class="pred-team team-link" href="#/team/'+slug(g[0])+'" aria-label="'+g[0]+' team page">'+logoImg(g[0])+'<span><span class="tl-name">'+g[0]+"</span><small>Away · "+day.date+"</small></span></a>"+
         '<span class="pred-xg">expected goals '+g[5]+"</span>"+
-        '<span class="pred-team home">'+logoImg(g[3])+"<span>"+g[3]+"<small>Home</small></span></span></div>"+
+        '<a class="pred-team home team-link" href="#/team/'+slug(g[3])+'" aria-label="'+g[3]+' team page">'+logoImg(g[3])+'<span><span class="tl-name">'+g[3]+"</span><small>Home</small></span></a></div>"+
         '<div class="pred-bar" role="img" aria-label="'+g[0]+" win probability "+g[1]+
           " percent, tie "+g[2]+" percent, "+g[3]+" win probability "+g[4]+' percent">'+
         '<span class="seg seg-away" style="flex-grow:'+g[1]+'">'+g[1]+"%</span>"+
@@ -1239,7 +1258,8 @@ function tvRenderView(){
       : '<span class="cal-hint">No remaining games this season.</span>')+"</div>";
 
   document.getElementById("tvView").innerHTML=
-    '<a class="back-link" href="#/teams">← All teams</a>'+
+    '<div class="back-row"><a class="back-link" href="#/standings">← Back to Standings</a>'+
+    '<a class="back-link" href="#/teams">All teams</a></div>'+
     '<div class="tv-hero" style="--logo-c1:'+logo.c1+";--logo-c2:"+logo.c2+'">'+
     '<img class="tv-hero-logo" src="'+logo.src+'" alt="'+name+' logo" width="200" height="200">'+
     '<div class="tv-hero-text"><div class="name">'+name+"</div>"+
@@ -1275,7 +1295,9 @@ function tvRenderView(){
       " expected points</strong> ("+exp[1]+" now + "+exp[2].toFixed(1)+"). Blended attack "+
       rating[3].toFixed(2)+" (history "+rating[1].toFixed(2)+"), blended defense "+
       rating[6].toFixed(2)+" (history "+rating[4].toFixed(2)+").</p>"+
-    predHtml+"</div>"+calHtml;
+    predHtml+"</div>"+calHtml+
+    '<div class="back-row" style="margin-top:18px"><a class="back-link" href="#/standings">← Back to Standings</a>'+
+    '<a class="back-link" href="#/teams">All teams</a></div>';
 }
 document.getElementById("tvView").addEventListener("click",function(e){
   if(!e.target.closest("[data-tv-download]")||!tvSelected)return;
@@ -1566,7 +1588,7 @@ function applyRoute(scroll){
       (route.page==="team"&&a.getAttribute("data-nav")==="teams");
     if(active)a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
-    if(active&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"center"});
+    if(active&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"nearest"});
   });
   document.title=(route.team?route.team:PAGE_TITLES[route.page])+
     " · Thursday night draft league";
