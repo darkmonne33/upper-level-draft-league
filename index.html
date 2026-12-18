@@ -907,7 +907,7 @@ html[data-hatch-target="charm"] .charm-nav span{font-size:19px;line-height:1;fon
   <div class="league">StinkySocks Greater Boston Draft League · Upper</div>
   <h1>Kings of the Hill</h1>
   <div class="sub">2026–27 season · team page</div>
-  <p class="updated-note">Last updated Fri, Dec 18, 2026 · scores and standings through the Thu, Dec 17 games. Player stats through Dec 10 — Dec 17 player stats still to come.
+  <p class="updated-note">Last updated Fri, Dec 18, 2026 · scores and standings through the Thu, Dec 17 games. Player stats through Dec 17 — except the Dec 17 Sam's Jabrownies vs Pepperoni Nipples game, which the league hasn't posted yet, so that one game isn't in the player stats (Sam's and Pepperoni players show 8 GP at most).
     Checked every Thursday at 11:30 PM, when the last game ends, until all the stats are updated.</p>
   <div class="hero-grid">
     <div class="record">
@@ -1013,7 +1013,7 @@ html[data-hatch-target="charm"] .charm-nav span{font-size:19px;line-height:1;fon
   </div>
 
   <h2>Player stats</h2>
-  <p class="note">Upper scoring leaders and goalies through Dec 10. Player names are shown the way the league lists them, with shortened surnames. Kings of the Hill players are highlighted.</p>
+  <p class="note">Upper scoring leaders and goalies through Dec 17. The Dec 17 Sam's Jabrownies vs Pepperoni Nipples game hasn't been posted by the league yet, so it isn't included. Player names are shown the way the league lists them, with shortened surnames. Kings of the Hill players are highlighted.</p>
 
   <h3>Scoring leaders</h3>
   <div class="card"><table id="scorers" aria-label="Upper scoring leaders"></table></div>
@@ -1027,7 +1027,7 @@ html[data-hatch-target="charm"] .charm-nav span{font-size:19px;line-height:1;fon
 
   <section data-page="master-sheet" aria-label="Master sheet">
   <h2 id="master-sheet">Master sheet</h2>
-  <p class="note">Everyone in the Upper division in one big sheet: all 110 skaters and 10 goalies, 11 skaters and a goalie from each of the 10 teams, through Dec 10. Filter by position, role, or team, search a name, or sort the whole sheet. The league doesn't list forwards vs. defense, so position here is skater or goalie. Role is shorthand from each skater's goals/assists split: three or more goals ahead is a goal scorer, three or more assists ahead is a playmaker, anything closer is balanced. History is each player's past four seasons (Summer 2025–Summer 2026): points per game for skaters, goals-against average for goalies.</p>
+  <p class="note">Everyone in the Upper division in one big sheet: all 112 skaters and 10 goalies from the 10 teams, through Dec 17. The Dec 17 Sam's Jabrownies vs Pepperoni Nipples game hasn't been posted by the league yet, so it isn't included. Filter by position, role, or team, search a name, or sort the whole sheet. The league doesn't list forwards vs. defense, so position here is skater or goalie. Role is shorthand from each skater's goals/assists split: three or more goals ahead is a goal scorer, three or more assists ahead is a playmaker, anything closer is balanced. History is each player's past four seasons (Summer 2025–Summer 2026): points per game for skaters, goals-against average for goalies.</p>
   <div class="sheet-controls">
     <label class="sheet-search">Search
       <input id="sheetSearch" type="search" placeholder="Player or team name" autocomplete="off">
@@ -1069,7 +1069,7 @@ html[data-hatch-target="charm"] .charm-nav span{font-size:19px;line-height:1;fon
   <div class="sheet-box">
     <table class="sheet-table" id="masterSheet" aria-label="Master sheet of all Upper players"></table>
   </div>
-  <p class="source">Stats through Dec 10, 2026, from the <a href="https://sommerville-draft.kreezee-sports.com/statistics#tab=players&amp;season=15963&amp;division=20961&amp;team=all&amp;sportcenter=all&amp;position=all">league statistics pages</a>. Names are shown the way the league lists them, with shortened surnames. Kings of the Hill players are highlighted. A dash means that stat doesn't apply to that position.</p>
+  <p class="source">Stats through Dec 17, 2026 (except the unposted Dec 17 Sam's Jabrownies vs Pepperoni Nipples game), from the <a href="https://sommerville-draft.kreezee-sports.com/statistics#tab=players&amp;season=15963&amp;division=20961&amp;team=all&amp;sportcenter=all&amp;position=all">league statistics pages</a>. Names are shown the way the league lists them, with shortened surnames. Kings of the Hill players are highlighted. A dash means that stat doesn't apply to that position.</p>
 
   </section>
 
@@ -1090,7 +1090,7 @@ html[data-hatch-target="charm"] .charm-nav span{font-size:19px;line-height:1;fon
 
   <footer>
     Regular season runs through Thu, Jan 21, 2027. Playoff slots are booked Jan 28–Feb 18, teams to be decided.<br>
-    Scores and standings through Dec 17, 2026; player stats through Dec 10, 2026, from the <a href="https://sommerville-draft.kreezee-sports.com/">StinkySocks league site</a>.
+    Scores and standings through Dec 17, 2026; player stats through Dec 17, 2026 (the Dec 17 Sam's Jabrownies vs Pepperoni Nipples game is not posted yet), from the <a href="https://sommerville-draft.kreezee-sports.com/">StinkySocks league site</a>.
     <div class="cal-line" id="add-to-calendar"><strong>Add to calendar:</strong><button class="cal-link" id="downloadKings" type="button">All remaining Kings games (.ics)</button><span aria-hidden="true">·</span><a class="cal-link" id="googleNext" href="#" target="_blank" rel="noopener">Next game on Google Calendar</a><span class="cal-hint">(.ics works with Apple &amp; Outlook and imports into Google; games are one hour, Eastern)</span></div>
     <div><button class="cal-link" id="cookieSettingsBtn" type="button">Cookie settings</button></div>
   </footer>
@@ -1219,35 +1219,36 @@ function predMetaHtml(g){
     "</span>"+rinkButton(game.rink)+"</div>";
 }
 
-/* individual player stats, Upper through Dec 10 */
+/* individual player stats, Upper through Dec 17 (except the unposted
+   Dec 17 Sam's Jabrownies vs Pepperoni Nipples game) */
 const SCORERS=[
+  {name:"Tob, Henry",team:"PROOOST ZU RODDY",gp:7,g:13,a:10,pts:23,pim:0,ppg:0,shg:0,wg:3,rate:"3.28"},
   {name:"Col, Jim",team:"Pepperoni Nipples",gp:7,g:9,a:13,pts:22,pim:0,ppg:0,shg:0,wg:1,rate:"3.14"},
-  {name:"Tob, Henry",team:"PROOOST ZU RODDY",gp:6,g:11,a:8,pts:19,pim:0,ppg:0,shg:0,wg:3,rate:"3.16"},
-  {name:"Bel, Alex",team:"Sam's Jabrownies",gp:8,g:10,a:6,pts:16,pim:2,ppg:0,shg:0,wg:2,rate:"2.00"},
   {name:"Rap, Joseph",team:"Sam's Jabrownies",gp:8,g:8,a:8,pts:16,pim:4,ppg:0,shg:0,wg:1,rate:"2.00"},
+  {name:"Bel, Alex",team:"Sam's Jabrownies",gp:8,g:10,a:5,pts:15,pim:2,ppg:0,shg:0,wg:2,rate:"1.87"},
+  {name:"O'L, Marshall",team:"Royz II Men",gp:9,g:8,a:7,pts:15,pim:0,ppg:0,shg:0,wg:0,rate:"1.66"},
   {name:"And, Brendan",team:"Pepperoni Nipples",gp:6,g:7,a:7,pts:14,pim:0,ppg:0,shg:0,wg:0,rate:"2.33"},
   {name:"Fin, Julian",team:"Pepperoni Nipples",gp:8,g:8,a:5,pts:13,pim:0,ppg:0,shg:0,wg:2,rate:"1.62"},
-  {name:"O'L, Marshall",team:"Royz II Men",gp:8,g:6,a:6,pts:12,pim:0,ppg:0,shg:0,wg:0,rate:"1.50"},
-  {name:"Gre, Robert",team:"Kings of the Hill",gp:8,g:6,a:6,pts:12,pim:0,ppg:0,shg:0,wg:1,rate:"1.50"},
+  {name:"Sil, Cam",team:"Boxed Wine Bandits",gp:7,g:8,a:4,pts:12,pim:0,ppg:1,shg:0,wg:0,rate:"1.71"},
+  {name:"Gre, Robert",team:"Kings of the Hill",gp:9,g:7,a:5,pts:12,pim:0,ppg:0,shg:0,wg:1,rate:"1.33"},
   {name:"Pon, Nicholas",team:"Pepperoni Nipples",gp:6,g:5,a:7,pts:12,pim:4,ppg:0,shg:0,wg:1,rate:"2.00"},
-  {name:"Bur, Dylan",team:"Royz II Men",gp:6,g:7,a:4,pts:11,pim:2,ppg:0,shg:0,wg:0,rate:"1.83"},
-  {name:"Sil, Cam",team:"Boxed Wine Bandits",gp:7,g:7,a:4,pts:11,pim:0,ppg:1,shg:0,wg:0,rate:"1.57"},
-  {name:"Mac, Ron",team:"PROOOST ZU RODDY",gp:8,g:6,a:5,pts:11,pim:0,ppg:0,shg:0,wg:1,rate:"1.37"},
-  {name:"Fra, Trip",team:"Trip'n Balls",gp:7,g:5,a:6,pts:11,pim:0,ppg:0,shg:0,wg:0,rate:"1.57"},
-  {name:"Leo, Eric",team:"Royz II Men",gp:8,g:5,a:6,pts:11,pim:2,ppg:0,shg:0,wg:1,rate:"1.37"},
-  {name:"Car, Matthew",team:"Kings of the Hill",gp:8,g:5,a:6,pts:11,pim:0,ppg:0,shg:0,wg:0,rate:"1.37"}
+  {name:"Car, Matthew",team:"Kings of the Hill",gp:9,g:5,a:7,pts:12,pim:0,ppg:0,shg:0,wg:0,rate:"1.33"},
+  {name:"Bur, Dylan",team:"Royz II Men",gp:7,g:7,a:4,pts:11,pim:2,ppg:0,shg:0,wg:0,rate:"1.57"},
+  {name:"Cro, Maxwell",team:"Royz II Men",gp:9,g:6,a:5,pts:11,pim:0,ppg:0,shg:0,wg:0,rate:"1.22"},
+  {name:"Fra, Trip",team:"Trip'n Balls",gp:8,g:5,a:6,pts:11,pim:0,ppg:0,shg:0,wg:0,rate:"1.37"},
+  {name:"Leo, Eric",team:"Royz II Men",gp:9,g:5,a:6,pts:11,pim:2,ppg:0,shg:0,wg:1,rate:"1.22"}
 ];
 const GOALIES=[
-  {name:"Kle, Daniel",team:"PROOOST ZU RODDY",gp:6,w:5,l:0,t:1,ga:14,sa:61,gaa:"2.33",so:2,min:270,pim:0},
-  {name:"Bap, Anthony",team:"Wild Kitties",gp:8,w:3,l:2,t:3,ga:19,sa:0,gaa:"2.37",so:0,min:360,pim:0},
-  {name:"All, Jonathan",team:"Bloomer Sooner",gp:8,w:4,l:4,t:0,ga:20,sa:81,gaa:"2.50",so:1,min:360,pim:0},
+  {name:"All, Jonathan",team:"Bloomer Sooner",gp:9,w:5,l:4,t:0,ga:20,sa:81,gaa:"2.22",so:2,min:405,pim:0},
+  {name:"Bap, Anthony",team:"Wild Kitties",gp:9,w:3,l:3,t:3,ga:23,sa:0,gaa:"2.55",so:0,min:405,pim:0},
+  {name:"Kle, Daniel",team:"PROOOST ZU RODDY",gp:7,w:5,l:1,t:1,ga:19,sa:61,gaa:"2.71",so:2,min:315,pim:0},
   {name:"Ian, Nicholas",team:"Pepperoni Nipples",gp:4,w:2,l:1,t:1,ga:12,sa:30,gaa:"3.01",so:0,min:179,pim:0},
+  {name:"Don, Mark",team:"Kings of the Hill",gp:7,w:4,l:2,t:1,ga:22,sa:33,gaa:"3.14",so:0,min:315,pim:0},
+  {name:"Boo, Ryan",team:"Big Knobs",gp:8,w:1,l:4,t:3,ga:25,sa:75,gaa:"3.15",so:1,min:357,pim:2},
   {name:"Bea, Owen",team:"Sam's Jabrownies",gp:4,w:2,l:1,t:1,ga:13,sa:0,gaa:"3.25",so:0,min:180,pim:0},
-  {name:"Don, Mark",team:"Kings of the Hill",gp:6,w:3,l:2,t:1,ga:21,sa:33,gaa:"3.50",so:0,min:270,pim:0},
-  {name:"Boo, Ryan",team:"Big Knobs",gp:7,w:0,l:4,t:3,ga:25,sa:75,gaa:"3.60",so:0,min:312,pim:2},
-  {name:"Bea, Logan",team:"Royz II Men",gp:6,w:2,l:2,t:2,ga:24,sa:59,gaa:"4.01",so:0,min:269,pim:0},
-  {name:"Doo, Joe",team:"Boxed Wine Bandits",gp:3,w:0,l:2,t:1,ga:18,sa:40,gaa:"6.00",so:0,min:135,pim:0},
-  {name:"Owe, Benjamin",team:"Trip'n Balls",gp:2,w:0,l:2,t:0,ga:13,sa:0,gaa:"6.50",so:0,min:90,pim:0}
+  {name:"Bea, Logan",team:"Royz II Men",gp:7,w:3,l:2,t:2,ga:25,sa:59,gaa:"3.58",so:0,min:314,pim:0},
+  {name:"Doo, Joe",team:"Boxed Wine Bandits",gp:3,w:0,l:2,t:1,ga:14,sa:40,gaa:"4.66",so:0,min:135,pim:0},
+  {name:"Owe, Benjamin",team:"Trip'n Balls",gp:3,w:0,l:3,t:0,ga:20,sa:0,gaa:"6.66",so:0,min:135,pim:0}
 ];
 var scorerHtml="<tr><th>#</th><th>Player</th><th>GP</th><th>G</th><th>A</th><th>Pts</th>"+
   '<th class="hideS">PIM</th><th class="hideS">PPG</th><th class="hideS">SHG</th><th class="hideS">WG</th><th>Pts/GP</th></tr>';
@@ -1539,10 +1540,11 @@ document.getElementById("captains").innerHTML=captainsHtml;
 })();
 
 /* team views: per-team stats, schedule, players, win probabilities, favorites.
-   Player data: league statistics pages through Dec 10, 2026.
+   Player data: league statistics pages through Dec 17, 2026 (except the
+   unposted Dec 17 Sam's Jabrownies vs Pepperoni Nipples game).
    Skaters: [name, GP, G, A, Pts], all 11 per team. Goalies: [name, GP, W, L, T, GAA, SO].
    This one dataset feeds both Team Views and the master sheet (120 players). */
-const TEAM_PLAYERS={"Pepperoni Nipples":{"skaters":[["Col, Jim",7,9,13,22],["And, Brendan",6,7,7,14],["Fin, Julian",8,8,5,13],["Pon, Nicholas",6,5,7,12],["Slo, Darrin",7,2,7,9],["Mar, Bert",7,4,4,8],["Dav, Thomas",8,2,4,6],["Kou, Dylan",6,0,4,4],["Sou, Mike",6,0,3,3],["Cho, John",7,0,3,3],["Dze, Graham",5,0,0,0]],"goalies":[["Ian, Nicholas",4,2,1,1,"3.01",0]]},"PROOOST ZU RODDY":{"skaters":[["Tob, Henry",6,11,8,19],["Mac, Ron",8,6,5,11],["Gor, Trent",6,4,7,11],["Mil, John",7,4,6,10],["Ake, Roddy",6,3,5,8],["Fuk, Yuriy",8,2,6,8],["Fre, Benjamin",6,4,3,7],["Lia, Jack",6,3,4,7],["Law, Eric",5,0,4,4],["Wed, Lauren",6,2,1,3],["Pas, Ian",4,1,0,1]],"goalies":[["Kle, Daniel",6,5,0,1,"2.33",2]]},"Sam's Jabrownies":{"skaters":[["Bel, Alex",8,10,6,16],["Rap, Joseph",8,8,8,16],["Bel, Daniel",7,4,5,9],["Day, Chandler",8,3,3,6],["Pou, Ernest",7,1,4,5],["Jon, Evan",7,3,1,4],["Bus, Brian",7,0,4,4],["Per, Peter",6,2,0,2],["Aus, Bobby",5,0,1,1],["Har, John",5,0,1,1],["Rob, Samantha",6,0,1,1]],"goalies":[["Bea, Owen",4,2,1,1,"3.25",0]]},"Royz II Men":{"skaters":[["O'L, Marshall",8,6,6,12],["Bur, Dylan",6,7,4,11],["Leo, Eric",8,5,6,11],["Cro, Maxwell",8,5,5,10],["Gar, Alex",8,2,7,9],["Arm, Cash",7,5,1,6],["Gal, Bartholomew",6,2,3,5],["Roy, Patrick",7,1,3,4],["Sca, Christopher",8,1,1,2],["Lon, Timothy",8,0,2,2],["Han, Colin",6,0,0,0]],"goalies":[["Bea, Logan",6,2,2,2,"4.01",0]]},"Kings of the Hill":{"skaters":[["Gre, Robert",8,6,6,12],["Car, Matthew",8,5,6,11],["Ran, Philip",8,2,6,8],["Hil, Tyler",7,4,2,6],["Tie, Shane",7,4,1,5],["Kar, Lane",6,2,3,5],["Den, Gordon",5,2,2,4],["Pao, Sophie",8,0,3,3],["Bri, Aaron",7,1,1,2],["Kah, Derek",7,0,2,2],["Gar, Brian",4,0,0,0]],"goalies":[["Don, Mark",6,3,2,1,"3.50",0]]},"Boxed Wine Bandits":{"skaters":[["Sil, Cam",7,7,4,11],["Ant, Erik",8,3,6,9],["Cha, Colin",7,4,3,7],["Min, Matthew",7,1,4,5],["Bar, Emily",8,2,2,4],["Pio, Bret",7,1,1,2],["Fin, Nicholas",8,1,1,2],["Nav, Joshua",6,0,2,2],["Clo, Logan",5,1,0,1],["Wil, Daniel",7,1,0,1],["Cah, James",7,1,0,1]],"goalies":[["Doo, Joe",3,0,2,1,"6.00",0]]},"Trip'n Balls":{"skaters":[["Fra, Trip",7,5,6,11],["Hau, Aaron",7,5,2,7],["Eng, Kyle",4,3,3,6],["Osb, Henry",6,1,5,6],["Ama, Nicole",6,2,3,5],["Tim, Michael",5,1,2,3],["Lan, Harrison",6,1,2,3],["Tho, Sean",4,2,0,2],["Cuz, Zac",7,1,1,2],["Maa, Ian",4,0,0,0],["DiM, Trent",7,0,0,0]],"goalies":[["Owe, Benjamin",2,0,2,0,"6.50",0]]},"Wild Kitties":{"skaters":[["Fen, Colin",6,5,3,8],["Mcg, Liam",7,4,3,7],["Bak, Kyle",8,2,5,7],["Yel, Jacob",5,2,2,4],["The, Kraig",6,1,3,4],["Hof, Hayley",7,0,4,4],["Hof, Bridget",5,2,1,3],["Phi, Joshua",6,2,1,3],["Bia, Danny",7,1,2,3],["Cum, Tom",4,2,0,2],["Ong, Mark",6,1,0,1]],"goalies":[["Bap, Anthony",8,3,2,3,"2.37",0]]},"Bloomer Sooner":{"skaters":[["Blo, Michael",7,0,8,8],["Ker, Jacob",6,5,2,7],["Lor, Braeden",8,4,3,7],["Mcn, Timothy",8,2,4,6],["Hol, Duncan",4,2,1,3],["Fly, Sean",5,0,3,3],["Von, Mitchell",8,2,0,2],["Kuc, Andrew",6,1,1,2],["Roo, Robert",7,1,1,2],["Car, Nelson",6,0,0,0],["Tan, Xander",7,0,0,0]],"goalies":[["All, Jonathan",8,4,4,0,"2.50",1]]},"Big Knobs":{"skaters":[["Luc, Geoff",7,5,2,7],["Kle, Tyler",4,4,3,7],["Cle, Sean",8,1,4,5],["Met, Andrew",6,0,5,5],["Jen, Dominick",6,2,2,4],["Nad, Michael",6,2,2,4],["Lea, Stephen",6,0,3,3],["Bus, Matthew",6,1,1,2],["Cra, Brian",7,1,1,2],["Smy, Peter",7,1,1,2],["Don, Zach",8,0,0,0]],"goalies":[["Boo, Ryan",7,0,4,3,"3.60",0]]}};
+const TEAM_PLAYERS={"Pepperoni Nipples":{"skaters":[["Col, Jim",7,9,13,22],["And, Brendan",6,7,7,14],["Fin, Julian",8,8,5,13],["Pon, Nicholas",6,5,7,12],["Mar, Bert",7,4,5,9],["Slo, Darrin",7,2,7,9],["Dav, Thomas",8,2,4,6],["Kou, Dylan",6,0,4,4],["Sou, Mike",7,0,3,3],["Cho, John",7,0,3,3],["Dze, Graham",5,0,0,0]],"goalies":[["Ian, Nicholas",4,2,1,1,"3.01",0]]},"PROOOST ZU RODDY":{"skaters":[["Tob, Henry",7,13,10,23],["Gor, Trent",6,4,7,11],["Mac, Ron",9,5,5,10],["Mil, John",8,3,7,10],["Fre, Benjamin",6,5,3,8],["Ake, Roddy",6,3,5,8],["Fuk, Yuriy",9,2,6,8],["Lia, Jack",7,2,4,6],["Law, Eric",5,0,4,4],["Tam, Zach",1,2,1,3],["Wed, Lauren",7,2,1,3],["Pas, Ian",5,1,2,3]],"goalies":[["Kle, Daniel",7,5,1,1,"2.71",2]]},"Sam's Jabrownies":{"skaters":[["Rap, Joseph",8,8,8,16],["Bel, Alex",8,10,5,15],["Bel, Daniel",7,4,5,9],["Day, Chandler",8,3,3,6],["Jon, Evan",7,3,1,4],["Pou, Ernest",7,1,3,4],["Bus, Brian",7,0,4,4],["Per, Peter",6,2,0,2],["Aus, Bobby",5,0,1,1],["Har, John",5,0,1,1],["Rob, Samantha",6,0,1,1]],"goalies":[["Bea, Owen",4,2,1,1,"3.25",0]]},"Royz II Men":{"skaters":[["O'L, Marshall",9,8,7,15],["Bur, Dylan",7,7,4,11],["Cro, Maxwell",9,6,5,11],["Leo, Eric",9,5,6,11],["Gar, Alex",9,2,8,10],["Arm, Cash",8,6,1,7],["Roy, Patrick",8,1,5,6],["Gal, Bartholomew",7,2,3,5],["Sca, Christopher",9,1,1,2],["Lon, Timothy",9,0,2,2],["Han, Colin",7,0,0,0]],"goalies":[["Bea, Logan",7,3,2,2,"3.58",0]]},"Kings of the Hill":{"skaters":[["Gre, Robert",9,7,5,12],["Car, Matthew",9,5,7,12],["Ran, Philip",9,4,6,10],["Hil, Tyler",8,5,3,8],["Tie, Shane",8,4,2,6],["Kar, Lane",6,2,3,5],["Den, Gordon",7,2,3,5],["Kah, Derek",8,0,4,4],["Pao, Sophie",9,0,4,4],["Bri, Aaron",7,1,1,2],["Gar, Brian",5,0,0,0]],"goalies":[["Don, Mark",7,4,2,1,"3.14",0]]},"Boxed Wine Bandits":{"skaters":[["Sil, Cam",7,8,4,12],["Ant, Erik",9,3,6,9],["Cha, Colin",8,4,3,7],["Min, Matthew",8,1,3,4],["Bar, Emily",8,1,3,4],["Fin, Nicholas",9,1,2,3],["Nav, Joshua",7,0,3,3],["Cah, James",8,2,0,2],["Pio, Bret",8,1,1,2],["Clo, Logan",6,1,0,1],["Wil, Daniel",7,1,0,1]],"goalies":[["Doo, Joe",3,0,2,1,"4.66",0]]},"Trip'n Balls":{"skaters":[["Fra, Trip",8,5,6,11],["Hau, Aaron",8,5,4,9],["Eng, Kyle",5,4,2,6],["Osb, Henry",7,1,5,6],["Ama, Nicole",7,2,3,5],["Tim, Michael",6,1,2,3],["Lan, Harrison",7,1,2,3],["Cuz, Zac",8,1,1,2],["Tho, Sean",5,1,0,1],["Maa, Ian",5,0,0,0],["DiM, Trent",8,0,0,0]],"goalies":[["Owe, Benjamin",3,0,3,0,"6.66",0]]},"Wild Kitties":{"skaters":[["Fen, Colin",7,5,3,8],["Mcg, Liam",8,4,3,7],["Bak, Kyle",9,2,5,7],["Yel, Jacob",6,2,3,5],["Hof, Bridget",6,3,1,4],["The, Kraig",7,1,3,4],["Hof, Hayley",8,0,4,4],["Phi, Joshua",7,2,1,3],["Bia, Danny",8,1,2,3],["Cum, Tom",5,2,0,2],["Ong, Mark",7,1,0,1]],"goalies":[["Bap, Anthony",9,3,3,3,"2.55",0]]},"Bloomer Sooner":{"skaters":[["Mcn, Timothy",9,3,8,11],["Blo, Michael",8,2,8,10],["Lor, Braeden",9,6,3,9],["Ker, Jacob",7,5,2,7],["Hol, Duncan",5,4,1,5],["Kuc, Andrew",7,2,2,4],["Car, Nelson",8,1,3,4],["Roo, Robert",8,1,2,3],["Fly, Sean",6,0,3,3],["Von, Mitchell",9,2,0,2],["All, Jonathan",9,0,1,1],["Tan, Xander",8,0,0,0]],"goalies":[["All, Jonathan",9,5,4,0,"2.22",2]]},"Big Knobs":{"skaters":[["Luc, Geoff",8,6,3,9],["Kle, Tyler",5,4,4,8],["Nad, Michael",7,4,2,6],["Met, Andrew",8,1,5,6],["Jen, Dominick",8,3,2,5],["Cle, Sean",9,1,4,5],["Bus, Matthew",7,1,2,3],["Lea, Stephen",7,0,3,3],["Cra, Brian",8,1,1,2],["Smy, Peter",8,1,1,2],["Don, Zach",8,0,0,0]],"goalies":[["Boo, Ryan",8,1,4,3,"3.15",1]]}};
 
 /* Settings (favorites, team pick, stats toggle, title seen, mapping
    preference, followed player) live only in the
@@ -1709,7 +1711,7 @@ function buildTeamSections(name,calId){
     "<h3>Goalie</h3>"+
     '<div class="card"><table aria-label="'+name+' goalie statistics">'+
       "<tr><th></th><th>Goalie</th><th>GP</th><th>W-L-T</th><th>GAA</th><th>SO</th></tr>"+goalieRows+"</table></div>"+
-    '<p class="source">Player stats through Dec 10, 2026, from the <a href="https://sommerville-draft.kreezee-sports.com/statistics#tab=players&amp;season=15963&amp;division=20961&amp;team=all&amp;sportcenter=all&amp;position=all">league statistics pages</a>. Names are shown the way the league lists them, with shortened surnames.</p>';
+    '<p class="source">Player stats through Dec 17, 2026 (except the unposted Dec 17 Sam\'s Jabrownies vs Pepperoni Nipples game), from the <a href="https://sommerville-draft.kreezee-sports.com/statistics#tab=players&amp;season=15963&amp;division=20961&amp;team=all&amp;sportcenter=all&amp;position=all">league statistics pages</a>. Names are shown the way the league lists them, with shortened surnames.</p>';
 
   var prob='<div class="tv-run" data-prob><h3>'+name+": win probabilities</h3>"+
     (CURRENT_CAPTAINS[name]?'<p class="run-total">Captain: <strong>'+CURRENT_CAPTAINS[name]+
